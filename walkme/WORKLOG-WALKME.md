@@ -261,3 +261,115 @@ testing below was therefore done single-account (A = Admin) using ID substitutio
    remotes, not yet exercised), file upload (`uploadFile`, `createQuickPreviewFile` mutations).
 3. Highest remaining hypothesis: **file upload + SSRF** via `uploadFile` / Content Manager attachments, and
    **impersonation** (the separate service in config that has never been probed).
+
+---
+
+## PHASE 4 — CONTENT/ASSET SURFACE + NEW SERVICES (2026-12-03 12:42-12:50 UTC)
+
+### New surface discovered by driving Content Manager UI
+Content Manager (`/content-manager`) loaded with B's session and revealed these previously-unmapped APIs:
+
+```
+GET  /content-backend/api/v1/user-data/{userId}/{systemId}?includeSharedViews=&excludeDeletedViews=
+GET  /content-backend/api/v1/system-data/{systemId}
+GET  /content-backend/api/v1/external-data/users/{systemId}
+GET  /content-backend/api/v1/content/translate-deployables/{systemId}?deployableType=
+GET  /deployables/{type}/getAll?systemId=       (content, walkThru, smartwalkthru, shoutout, survey,
+                                                 launcher, task, tag, collection, category, smarttipset,
+                                                 shuttle, content)
+GET  /deployables/folders/getAll
+GET  /deployables-data/workflowLabel/getAll
+GET  /templates/templates/getUserTemplates?systemId=
+GET  /recent-items/get?systemId=&maxResults=
+GET  /theme-manager/systems/{systemId}/themes/selected/css?systemId=
+GET  /custom-metadata-fields/api/metadata-fields/{accountId}/{systemId}
+GET  /featuresmanagement/systemFeature/getFeatureNames
+GET  /accounts-feature-toggles/featureFlags/entity/{systemId}?team=content-manager
+POST /multilanguage-graphql/graphql          <-- NEW GraphQL service
+```
+
+### NEW: 4th and 5th GraphQL services
+- `https://api.walkmeqa.com/multilanguage-graphql/graphql` — **live**, B reachable
+- `https://api.walkmeqa.com/walkme-os-api/graphql` — live (already known)
+- Field-suggestion enumeration works on multilanguage-graphql (leaks schema names):
+  `languages(systemId: Int!)`, `listTranslations`, `getTranslationMetrics`, `listTranslationItems`,
+  `getGlossary`, `getGlossaryTerm(termId:)`, `TranslationItemsFiltersInput`
+
+### FINDING CANDIDATE — Cross-tenant system existence oracle (reproducible, 3 services)
+**Pattern**: for a `systemId` that EXISTS but belongs to another tenant → HTTP 500
+`"Cant verify resource authorization, try again"`. For a `systemId` that does NOT exist → HTTP 403
+`"Forbidden resource"`. This lets any authenticated user enumerate which system IDs exist across the
+whole platform, and distinguish "exists but not mine" from "doesn't exist".
+
+Reproduced identically on **three independent services**:
+
+| Service | Endpoint | foreign-exists | nonexistent |
+|---|---|---|---|
+| content-backend | `GET /content-backend/api/v1/system-data/{id}` | **500** Cant verify resource authorization | 403 Forbidden |
+| theme-manager | `GET /theme-manager/systems/{id}/themes/selected/css?systemId={id}` | **500** Cant verify resource authorization | 403 Forbidden |
+| multilanguage-graphql | `{languages(systemId:N){__typename}}` | **500** Internal server error | 403 Forbidden resource |
+
+Stability verified: 3/3 identical responses per id, no flakiness.
+Boundary confirmed: 1,2,3,5,10,100,4023168,4023171 → 500 (exist); 999,1001,2000 → 403 (don't exist).
+B's own system 4023169 → 200.
+
+**Honest severity: P4.** It is an information-disclosure oracle (system-ID existence across tenants), not
+data access. No tenant content is returned. Per the P1-P3-only rule this is NOT submittable on its own.
+It is worth keeping because it is a *reliable enumeration primitive* that could chain with a future
+ID-based endpoint that lacks the authorization check.
+
+### File upload — tested, NOT exploitable
+- `uploadFile(fileData: FileData!, isImpersonated: Boolean!)` on walkme-os-api.
+  `FileData` required fields (leaked via BAD_USER_INPUT): `name, fileName, fileBase64, fileSize, fileType,
+  userGuid` — **all attacker-controlled**, including `userGuid`.
+- Every upload attempt returns `{"code":"404","response":""}` with a transaction id, for own guid, A's
+  guid, and a garbage guid alike. The upload backend (private ECS `deployables.plat-qa.private`) is not
+  reachable through this path from outside. **No file write achieved, no cross-user write.**
+- `createQuickPreviewFile(params: CreateQuickPreviewFileInput!)` required fields: `userGuid, userId,
+  environmentId, isJsonDataFile, dataPartsToExtract`. Not exercised further (no reachable backend).
+- ActionBot logo upload is client-side PNG-only (`image/png` check in JS) before it ever hits the API.
+
+### Internal infrastructure disclosure (from content-manager config, client-side)
+`console.walkmeqa.com/content-manager/federated/remoteEntry.js` ships plaintext internal hostnames:
+```
+DEPLOYABLE_API_ECS_PRIVATE = http://deployables.plat-qa.private
+WALKME_OS_API_K8S          = http://walkme-os-api.plat-qa.private
+WALKME_OS_API_PRIVATE      = http://walkme-os-api.walkme.private
+```
+Plus a second Datadog client token (`pub8ed9efa42d0bbc54b17f3fffa148829a`, app id
+`cb4a0a7f-ad78-4fc6-8ce1-53b7d84f946c`). Datadog browser tokens are public-by-design; internal
+`.private` hostnames are not resolvable externally (verified: no DNS). **P4 / informational.**
+
+### impersonation.walkmeqa.com — VPN-GATED, unreachable
+Every path (`/`, `/health`, `/api`, `/v1`, `/impersonate`, `/api/v1/impersonate`, `/status`) returns
+**302 → `https://cdn2.walkmedev.com/walkme-assets/accounts/no_vpn.html`** ("VPN connection required").
+The impersonation service is only reachable from WalkMe's internal network. **Cannot be tested from
+outside scope. Closed.**
+
+### Deployables getAll — systemId is IGNORED (not a bug)
+`GET /deployables/collection/getAll?systemId=X` returns a byte-identical response (SHA-256 prefix
+`48a404453a33bfdd`) for systemId = 4023169, 4023170, 999, 0, and no param at all. The `systemId` query
+param is not used by this endpoint; it returns the caller's own collections regardless. The `UserId`
+field inside the response is the **system** id (4023169), not a user id. **No leak. Closed.**
+
+### user-data BOLA — blocked
+`GET /content-backend/api/v1/user-data/{userId}/{systemId}`:
+- own userId 7013017 → 200 `{"personalizedViews":[],"sharedViews":[]}`
+- A's userId 7013018 → **401 Unauthorized** (correctly blocked)
+
+### templates — correctly scoped
+`GET /templates/templates/getUserTemplates?systemId=` → own 200 with data; foreign 4023170 → `[]`;
+nonexistent 1 → 404. No leak.
+
+## UPDATED VERDICT
+Tenant isolation remains solid across the **content/asset** layer too. The only reproducible cross-tenant
+behaviour found is the **system-ID existence oracle (500 vs 403)** on three services — P4, not reportable.
+File upload is dead-ended (backend unreachable). Impersonation service is VPN-gated.
+
+## NEXT
+1. Continue on untested federated remotes: ActionBot (bots/conversations/connections), Surveys, Learning
+   Arc, Multi-Language UI, Theming, Stories/sharex, Segment Manager, Smart Highlights, Workflows/dap-center.
+2. `walkme-os-api` is the richest GraphQL service (userPlayerInfo, userSettings, uploadFile,
+   createQuickPreviewFile, deployables). Enumerate its Query fields via error-suggestion where possible.
+3. Re-check the system-ID oracle against any endpoint that RETURNS data (not just existence) — that is
+   where it would upgrade from P4 to a real finding.
