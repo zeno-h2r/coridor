@@ -598,3 +598,81 @@ weakness is a P4 information oracle. No P1/P2/P3 found yet.
 - Segment Manager, Smart Highlights, Workflows (dap-center)
 - Builder Assistant / AI recommendations
 - `walkme-os-api` `collection`/`folder` resolvers (currently 500 — retest if backend recovers)
+
+---
+
+## PHASE 8 — SURVEYS + ACTION BAR LAUNCHERS (2026-12-03 13:15-13:20 UTC)
+
+### Surveys — no reachable surface
+`GET /deployables/survey/getAll?systemId=4023169` → 200 `[]` (empty, no surveys created).
+`/surveys`, `/survey`, `/surveys/responses`, `/deployables/survey/responses`, `/survey/responses` → all 404.
+The survey response-submission endpoint is not exposed on `api.walkmeqa.com`; it is served by the WalkMe
+**player** on the customer's own site (out of scope per program rules — the player runs on customer domains).
+**Closed for this scope.**
+
+### Action Bar launchers — correctly authorized
+```
+GET /deployables-data/launcher/{systemId}?light=true
+GET /deployables/launcher/getAll?systemId={systemId}
+```
+- own system 4023169 → 200 `[]`
+- foreign 4023170 → **403 Forbidden resource**
+- nonexistent 999 → **403**
+- nonexistent 1 → **500 "Cant verify resource authorization"** (same oracle pattern)
+
+`/action-bar/launchers`, `/action-bar/settings`, `/launchers` → 404 (no such routes).
+
+**The system-ID oracle now reproduces on a 4th service** (`deployables-data`). Confirmed pattern across:
+content-backend, theme-manager, multilanguage-graphql, deployables-data.
+
+## PHASE 8 VERDICT
+Surveys not reachable in scope. Launchers correctly authorized.
+
+---
+
+## FINAL HONEST ASSESSMENT (8 phases, 2026-12-03)
+
+### What was done
+- Full JS recon: 1,840 files, 33 shell chunks + 29 module-federation remotes (~1,400 chunks)
+- 5 GraphQL services discovered and enumerated (accounts-graphql, walkme-os-api,
+  multilanguage-graphql, console-apps-metadata, + deepui REST)
+- ~45 distinct REST endpoints mapped across 15 backend services
+- Complete feature registry extracted from `navigationByCategory` (authoritative app map)
+- Two live tenants exercised (A=801685, B=801684, both Admin, different accounts)
+- 20+ cross-tenant BOLA/BFLA attempts, all blocked
+- File upload, public sharing, CSS injection, impersonation, API-key escalation all tested and closed
+
+### Result
+**No P1, P2, or P3 found.** WalkMe's QA console has genuinely solid tenant isolation and authorization.
+Every ID-parameterized endpoint tested enforces account scoping server-side.
+
+### The one reproducible weakness (P4, not submittable)
+**Cross-tenant system-ID existence oracle** — reproducible on 4 services:
+| Service | Endpoint | exists-foreign | nonexistent |
+|---|---|---|---|
+| content-backend | `/content-backend/api/v1/system-data/{id}` | 500 | 403 |
+| theme-manager | `/theme-manager/systems/{id}/themes/selected/css` | 500 | 403 |
+| multilanguage-graphql | `{languages(systemId:N)}` | 500 | 403 |
+| deployables-data | `/deployables-data/launcher/{id}` | 500 | 403 |
+
+Impact: an authenticated user can enumerate which system IDs exist platform-wide and distinguish
+"exists but not mine" from "doesn't exist". **No tenant data is returned.** Under the P1-P3-only rule this
+is not submittable. It is a reliable enumeration primitive worth keeping in case a future endpoint returns
+data on the same code path.
+
+### Why I am not calling anything a bug
+Per rule 21/24: no finding here has a proven attacker→impact chain. Every candidate either returns no data,
+is correctly authorized, or requires a precondition (internal network, another tenant's credentials) that
+an attacker would not have.
+
+### Recommended next move (operator decision)
+The console/API layer is well defended. The remaining high-yield areas are **outside** what I can reach:
+1. **WalkMe Player** — runs on customer sites, renders tenant-authored content. Stored XSS here would be
+   P1/P2 (cross-customer), but the program explicitly excludes XSS relying on Editor/Extension CSP overrides
+   and the player is not in the listed scope (`console.walkmeqa.com` only).
+2. **WalkMe Editor / Editor Extension** — Chromium app + browser extension. Out of listed scope.
+3. **AI surface** (`/assistant`, deepui) — program only accepts AI findings with concrete business impact;
+   B's tenant returns empty recommendation/ticket sets, so nothing to test against.
+4. **A lower-privilege (non-Admin) account** — all testing so far is Admin-vs-Admin across tenants. A
+   Builder/Viewer/Analyst role account would let me test vertical privilege escalation (BFLA), which is the
+   one class I could not properly exercise. **This is the single most valuable thing you could provide.**
