@@ -869,3 +869,61 @@ this tenant. **AI surface has nothing to test.**
 
 ## PHASE 11 VERDICT
 Notifications engine is correctly scoped. AI endpoints are not routed. No bug.
+
+---
+
+## PHASE 12 — BUILDER-DIGEST / ACTIVITY BOARD (2026-12-03 13:55-14:10 UTC)
+
+### Separate host with its own API
+`builder-digest.walkmeqa.com` is a standalone service (not behind `api.walkmeqa.com`), serving the
+Activity Board. Surface:
+```
+GET  /api/creators              -> [{systemGuid, users:[{id,firstName,lastName,email,role}]}]
+GET  /api/views                 -> {views:[{id,userId,config:{name,systemIds,creatorIds},createdAt}]}
+GET  /api/subscriptions         -> []
+GET  /api/feature-flags         -> {enable-assistant-recommendations, enable-assistant-tickets, ...}
+GET  /api/widgets               -> []
+POST /api/views                 -> {"view":{"config":{name,systemIds,creatorIds}}}
+POST /api/widgets/periodic-data -> {"viewId":<id>}
+```
+
+### Query-param injection — all ignored (correctly scoped)
+| Request | Result |
+|---|---|
+| `GET /api/views?userId=7013018` (A's user) | returns B's own views only — param ignored |
+| `GET /api/views?systemGuid=<foreign>` | returns B's own views only |
+| `GET /api/creators?systemGuid=<foreign>` | returns B's own creators only |
+| `GET /api/views/{id}` | route does not exist (404) — no per-view fetch to IDOR |
+| `PUT/PATCH /api/views/{id}` | 404 — no update route |
+
+### MASS-ASSIGNMENT TEST — the decisive one
+Captured the real POST body from the UI (XHR instrumentation):
+```json
+{"view":{"config":{"name":"recon-capture","systemIds":["58d7628...","5a44e3e..."]}}}
+```
+Note: **the legitimate body contains no `userId`** — the server derives it from the bearer token.
+
+Injection attempt:
+```json
+{"view":{"config":{"name":"recon-cross","systemIds":["5a44e3e1bf6b440bb9d2945be7d608fe"],"creatorIds":null}},
+ "userId":"7013018"}
+```
+Response: `201 {"id":16099,"userId":"7013017","config":{...}}`
+
+**The injected `userId: 7013018` (tenant A) was ignored; the view was stored under `7013017` (tenant B).**
+Verified by reading back all views — 16096/16097/16098/16099 all `userId 7013017`.
+**No mass assignment. No cross-tenant write.**
+
+### Validation contract (leaked via 400)
+```
+config should not be empty
+selectedSystems field must have at least 1 items
+```
+Strict — extra top-level properties are dropped, and `config` must be nested under `view`.
+
+## PHASE 12 VERDICT
+Builder-digest derives identity from the token on every read and write. Query params and body fields are
+ignored for tenancy. No IDOR, no mass assignment.
+
+### Test artifacts (cleanup candidates, tenant B)
+Board views: `recon-view` (16097), `recon-capture` (16098), `recon-cross` (16099).
