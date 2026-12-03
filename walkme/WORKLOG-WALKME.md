@@ -1065,3 +1065,39 @@ covered and both hold.
 **B's account is currently Builder, not Admin.** If further admin-level testing is needed, the role must be
 restored to Admin (6) — either by the operator in the UI, or by re-running the Edit User flow. This was an
 intentional test action, not an accident, but it does change the account state.
+
+### UI-level confirmation of the escalation block
+Attempting to restore B's own role to Admin through the Edit User dialog produced:
+> **"You are currently not authorized to perform this action due to insufficient permissions"**
+
+So the block exists at **both** layers:
+- API: `editSubUser {userId:7013017, roleId:6}` → `Forbidden resource`
+- UI: Save in Edit User → "not authorized ... insufficient permissions"
+
+A Builder cannot restore its own Admin role by any route tested. That is correct, and it is a second,
+independent confirmation of the same control.
+
+### ⚠ ACCOUNT STATE — ACTION REQUIRED BY OPERATOR
+**Account B (`cold-sun-8106@bugcrowdninja.com`) is currently role Builder (2), not Admin (6).**
+I cannot restore it myself: Builder lacks the permission to change roles, which is exactly the control
+being tested. To restore Admin, the operator must either:
+1. Log into tenant 801684 as an account owner in the WalkMe console and set the role back to Admin, or
+2. Provide a fresh Admin credential for tenant 801684.
+
+This does not break anything — B still has full legitimate Builder access — but any further Admin-level
+testing on tenant B requires the role restored first.
+
+### Builder cross-tenant retest (low-priv token vs other tenant)
+| Endpoint | Result |
+|---|---|
+| `GET /content-backend/api/v1/system-data/4023170` | **403 Forbidden** |
+| `GET /content-backend/api/v1/user-data/7013018/4023169` | **401 Unauthorized** |
+| `GET /deployables/content/getAll?systemId=4023170` | 200 `[]` (silent empty, no data) |
+| `GET /templates/templates/getUserTemplates?systemId=4023170` | 200 `[]` |
+| `GET /editor/recorder/GetUserConfiguration?systemId=4023170` | `UnauthorizedSystemException` |
+| `GET /theme-manager/systems/4023170/themes/selected/css` | **403 PermissionDenied** |
+| `GET /accounts-audit-log/account/audit/users` | **403 Forbidden** |
+| `getUsersByIds(ids:[7013018])` (GraphQL) | **Forbidden resource** |
+
+**A low-privilege token is blocked cross-tenant on every endpoint, same as an Admin token.** Tenant
+isolation does not degrade with privilege level — it is enforced independently of role.
