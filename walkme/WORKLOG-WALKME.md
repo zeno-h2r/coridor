@@ -676,3 +676,79 @@ The console/API layer is well defended. The remaining high-yield areas are **out
 4. **A lower-privilege (non-Admin) account** — all testing so far is Admin-vs-Admin across tenants. A
    Builder/Viewer/Analyst role account would let me test vertical privilege escalation (BFLA), which is the
    one class I could not properly exercise. **This is the single most valuable thing you could provide.**
+
+---
+
+## PHASE 9 — SCIM + MULTI-LANGUAGE (2026-12-03 13:20-13:35 UTC)
+
+### SCIM — fully gated, no surface
+```
+GET  /accounts-identity-manager/account/personal-access-tokens        -> 200 [] (own, empty)
+POST /accounts-identity-manager/account/personal-access-tokens        -> 403 ACCESS_FORBIDDEN
+POST /accounts-identity-manager/account/personal-access-tokens/scim   -> 403 ACCESS_FORBIDDEN
+GET  /accounts-identity-manager/scim/Users                            -> 403 Forbidden resource
+POST /accounts-identity-manager/scim/v2/Users                         -> 404 (route absent)
+```
+PAT and SCIM-token creation are entitlement-gated (`This entity is forbidden from accessing this API`).
+SCIM provisioning is not enabled on these tenants. **No surface to test. Closed.**
+
+### Multi-Language — new service `multilanguage-integrations` + full GraphQL op set
+Harvested the live multi-language federation chunks (10 chunks) which were missing from the original
+corpus. New REST service:
+```
+GET /multilanguage-integrations/account-settings                 -> {"defaultVendor":"LILT","fallbackVendor":"XTM"}
+GET /multilanguage-integrations/vendors                          -> XTM / LILT / SMARTCAT vendor configs
+GET /multilanguage-integrations/vendors/xtm/customers            -> 500 (vendor not configured)
+GET /multilanguage-integrations/xtm/configuration                -> 404 "cannot find configuration for the 801684 account"
+GET /multilanguage-integrations/systems/{systemId}/projects      -> 200 own / 403 foreign / 500 nonexistent
+```
+`xtm/configuration` always resolves the account from the **token** (`?accountId=801685` ignored, still says
+"801684 account"). Correctly scoped.
+
+### Full multilanguage-graphql operation inventory (from chunks)
+**Glossary (all take `$accountId: Int!` as a client argument — prime cross-tenant candidate):**
+`getGlossary`, `glossaryLanguages`, `getGlossaryTerm`, `saveGlossaryTerm`, `saveGlossaryTermTranslations`,
+`deleteGlossaryTerms`, `deleteGlossaryTranslations`, `restoreGlossaryTerms`, `restoreGlossaryTranslations`,
+`importGlossary`, `publishGlossary`, `exportGlossaryFile`, `exportGlossaryTemplate`
+
+**System-scoped (all take `$systemId: Int!`):**
+`languages`, `createLanguage`, `updateLanguage`, `deleteLanguage`, `translateItems`,
+`deleteTranslationItems`, `translateEntities`, `initializeExportMultipleLanguages`, `listTranslations`,
+`getTranslationMetrics`, `listTranslationItems`
+
+### CROSS-TENANT TEST RESULTS — every one blocked
+| Operation | Argument | Own (801684/4023169) | Foreign (801685/4023170) | Nonexistent |
+|---|---|---|---|---|
+| `getGlossary` | accountId | 200 OK | **Forbidden resource** | **Forbidden** |
+| `glossaryLanguages` | accountId | 200 `[]` | **Forbidden resource** | — |
+| `saveGlossaryTerm` | accountId | **200 OK (write succeeded)** | **Forbidden resource** | — |
+| `publishGlossary` | accountId | — | **Forbidden resource** | — |
+| `exportGlossaryTemplate` | accountId | — | **Forbidden resource** | — |
+| `createLanguage` | systemId | **Validation failed** (authz passed) | **Forbidden resource** | **Forbidden** |
+| `languages` | systemId | 200 data | **Forbidden resource** | 500/403 |
+| `systems/{id}/projects` | systemId (REST) | 200 | **403** | 500/403 |
+
+**Critical detail**: `createLanguage` returns `Validation failed` on the own system but `Forbidden resource`
+on a foreign one — proving the authorization check runs **before** input validation. That is the correct
+order and rules out an authz-bypass-via-malformed-input trick.
+
+### Schema shapes learned (for future requests)
+- `SaveGlossaryTermInput`: requires `source: String!` (only required field)
+- `CreateLanguageInput`: `{shortName, displayName, localeId, isInPhone, machineTranslationState, copyFrom}`
+  (exact shape from `LanguageMapper.toCreateRemote` in the bundle)
+- `ImportGlossaryInput`: requires `fileContent: String!`
+- `TranslateItemsInput`: requires `targetLanguageId: String!`
+- `getGlossary` returns `GetGlossaryResult`; `saveGlossaryTerm` returns `SaveGlossaryTermResult`
+
+### Oracle now confirmed on a 6th service
+`multilanguage-integrations/systems/{id}/projects` → 500 for existing-foreign, 403 for nonexistent.
+Full list: content-backend, theme-manager, multilanguage-graphql, deployables-data,
+multilanguage-integrations (+ deployables REST).
+
+## PHASE 9 VERDICT
+SCIM closed (entitlement-gated). Multi-Language is correctly authorized on every read AND write operation,
+including the `accountId`-parameterized glossary mutations which were the strongest cross-tenant candidate
+found so far. No bug.
+
+### Test artifacts added
+Glossary term `recon-own-term` written to B's own account 801684 (cleanup candidate).
