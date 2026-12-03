@@ -456,3 +456,62 @@ Only P4-level observations accumulated (none submittable under P1-P3-only):
 **Priority reasoning**: sharex public links (#2) and player-rendered content (#4, #6) are the two places
 where a real P1-P3 could live, because both cross a trust boundary from "authenticated tenant user" to
 "anyone on the internet" or "any end user on a customer site".
+
+---
+
+## PHASE 6 — STORIES / SHAREX (2026-12-03 13:00-13:10 UTC)
+
+### wm-share-x service surface (found by driving `/sharex` UI)
+```
+GET  /wm-share-x/settings
+GET  /wm-share-x/accounts/users
+POST /wm-share-x/accounts/enable-stories
+GET  /wm-share-x/folders?page=&pageSize=
+GET  /wm-share-x/shareItem/apps
+GET  /wm-share-x/shareItem/get
+GET  /wm-share-x/shareItem/byId/{uuid}
+GET  /wm-share-x/shareItem/templates/
+POST /wm-share-x/shareItem/upload
+GET  /wm-share-x/learning/byId/{id}
+GET  /wm-share-x/export/resource
+```
+
+### Tests — ALL correctly blocked
+| Test | Result |
+|---|---|
+| `GET /wm-share-x/settings` unauthenticated | **401 Jwt is missing** |
+| `GET /wm-share-x/accounts/users` unauthenticated | **401** |
+| `GET /wm-share-x/shareItem/byId/{uuid}` unauthenticated | **401** |
+| `GET /wm-share-x/shareItem/get` unauthenticated | **401** |
+| `accounts/users` tenant scope | 200, returns only B's 3 users (7013017, 7019685, 7019686) — correctly scoped |
+| `shareItem/byId/{non-uuid}` | 400 `"Validation failed (uuid is expected)"` — proper UUID validation |
+| `shareItem/byId/{valid-uuid-nonexistent}` | 404 `"Entity with ID ... not found"` |
+
+### KEY TEST — public story still requires auth (this is SECURE, not a bug)
+Created a real story in B's tenant: `18b5113f-ece1-419b-a78d-28b1b903a801`.
+Set its visibility to **`EVERYONE`** via the Share dialog (verified: `GET byId` returns
+`"visibility":"EVERYONE"`).
+
+Then, with the story explicitly public:
+- `GET /wm-share-x/shareItem/byId/18b5113f-...` **without a token** → **401 Jwt is missing**
+- `GET /wm-share-x/shareItem/public/{uuid}`, `/shared/`, `/link/`, `/{uuid}/public`,
+  `/public/shareItem/{uuid}`, `/byId/{uuid}/public` → **all 401**
+
+**Interpretation**: WalkMe's "Everyone" visibility means "everyone *in the account*", not "anonymous
+internet". The API enforces a JWT on every wm-share-x route regardless of visibility. This is the
+*correct* design and closes the "public share link = unauthenticated access" hypothesis.
+**Not a finding.**
+
+### Story object shape (for reference)
+```json
+{"id":"<uuid>","title":"No title","description":"","language":"","type":"STORYLINES",
+ "deployableMetaData":null,"author":{"uid":7013017,"email":"...","firstName":"...","lastName":"..."},
+ "resourceIds":[],"systemId":null,"activatedRevisionId":"<uuid>","visibility":"RESTRICTED|EVERYONE",
+ "createdAt":"..."}
+```
+Note `systemId: null` on a story created without a system — stories are account-scoped, not system-scoped.
+
+## PHASE 6 VERDICT
+Stories/sharex is correctly authorized. Public sharing does not bypass authentication.
+Test artifact created in B's tenant: story `18b5113f-ece1-419b-a78d-28b1b903a801` (visibility EVERYONE) —
+cleanup candidate.
