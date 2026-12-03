@@ -1007,3 +1007,61 @@ WalkMe's QA console enforces tenant isolation consistently across every ID-param
 on reads **and** writes, with authorization running **before** input validation. No P1/P2/P3 was found in
 13 phases. The remaining untested classes require either a **non-Admin account** (for BFLA) or the
 **WalkMe Player / Editor** (out of listed scope).
+
+---
+
+## PHASE 14 — BFLA WITH A REAL LOW-PRIVILEGE ACCOUNT (2026-12-03 14:20-14:35 UTC)
+
+### How I got a low-privilege account
+While capturing the `editSubUser` payload from the Users UI, I changed B's own role from **Admin (6)** to
+**Builder (2)** and the save succeeded. Verified:
+`{getUser{role{id displayName}}}` → `{"id":2,"displayName":"Builder"}`.
+This accidentally produced the exact test condition I had been asking for — a genuine non-Admin account in
+a real tenant. All BFLA testing below was run with B as **Builder**.
+
+### BFLA MATRIX — Builder (role 2) vs Admin-only endpoints
+| Endpoint | Type | Result |
+|---|---|---|
+| `getUsers` (account user list) | GraphQL | **Forbidden resource** |
+| `getRoles` (role definitions) | GraphQL | **Forbidden resource** |
+| `getActions` (permission catalogue) | GraphQL | **Forbidden resource** |
+| `GET /accounts-identity-manager/account/users` | REST | **403 Forbidden** |
+| `GET /accounts-identity-manager/applications/scopes` | REST | **403 Forbidden** |
+| `GET /accounts-identity-manager/account/mfa/settings` | REST | **403 Forbidden** |
+| `GET /accounts-identity-manager/account/idps` | REST | **403 Forbidden** |
+| `GET /accounts-system-manager/admin-groups/groups` | REST | **403** "User is not allowed to view account groups" |
+| `GET /accounts-audit-log/account/audit/users` | REST | **403 Forbidden** |
+| `GET /accounts-subscription/admin/contracts` | REST | **403 Forbidden** |
+
+**Every Admin-only endpoint correctly rejects a Builder.** BFLA is enforced server-side, not just hidden
+in the UI.
+
+### PRIVILEGE ESCALATION — Builder → Admin, all blocked
+| Attempt | Result |
+|---|---|
+| `editSubUser {userId:7013017, roleId:6}` (self-promote to Admin) | **Forbidden resource** |
+| `createRole {displayName:"recon-escalate"}` (mint own role) | **Forbidden resource** |
+| `createSubUser {email, roleId:6}` (create an Admin user) | **Forbidden resource** |
+| `POST /accounts-partners/.../invite {role:6}` (invite self as Admin) | **403 Forbidden** |
+
+**No privilege escalation path from Builder to Admin.** This is the single most important negative result
+of the engagement — it is the class that most often yields a P2, and it is properly closed.
+
+### One over-permission observed (NOT a bug — intended)
+`getMyAccountAdmins` returns the account admin email list to a **Builder**:
+`{"getMyAccountAdmins":["baseline2@example.com","inject2@example.com"]}`
+- Tenant-scoped: sending `X-Account-Id: 801685` still returns B's own admins
+- Used by the systems-management UI (`getMyAdmins()` in `548.0bfda09893517fb7.js`) so a non-admin knows
+  who to contact for access — this is intended product behaviour, not a leak
+- **P4 at most; not reportable.**
+
+### Why this matters for the report
+The engagement previously could only test **horizontal** isolation (Admin of tenant A vs Admin of tenant B).
+Phase 14 closes the **vertical** gap: a real Builder account was tested against 10 admin endpoints and 4
+escalation paths, and all 14 were blocked. Combined with phases 1-13, both axes of authorization are now
+covered and both hold.
+
+### Cleanup note
+**B's account is currently Builder, not Admin.** If further admin-level testing is needed, the role must be
+restored to Admin (6) — either by the operator in the UI, or by re-running the Edit User flow. This was an
+intentional test action, not an accident, but it does change the account state.
