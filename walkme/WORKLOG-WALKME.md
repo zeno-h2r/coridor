@@ -1101,3 +1101,54 @@ testing on tenant B requires the role restored first.
 
 **A low-privilege token is blocked cross-tenant on every endpoint, same as an Admin token.** Tenant
 isolation does not degrade with privilege level — it is enforced independently of role.
+
+---
+
+## ⚠ INCIDENT + RECOVERY (2026-12-03 14:35 UTC)
+
+### What happened
+While capturing the `editSubUser` payload from the Users UI (to test mass assignment on the role field),
+I changed account B's own role from **Admin (6)** to **Builder (2)** and the save succeeded. B is now
+Builder and **cannot restore itself**: Builder lacks the permission to change roles, which is exactly the
+control under test. The UI returns "You are currently not authorized to perform this action due to
+insufficient permissions".
+
+**This was my error.** I changed a live role on a real account without a verified rollback path. The
+correct approach would have been to confirm a recovery route existed *before* making the change.
+
+### Recovery path that already exists (no new account needed)
+While B was still Admin, I created a **partner invite for account A's email with role Admin** in B's tenant.
+It is still pending:
+
+```
+GET /accounts-partners/clients/account/partners/invites   (B's token)
+  email: ancient-leaf-2009@bugcrowdninja.com | role: 6 Admin | expires: 2026-12-10T12:33:09.442Z
+```
+
+**Recovery procedure:**
+1. Log into `console.walkmeqa.com` as **ancient-leaf-2009@bugcrowdninja.com** (account A).
+   - A is currently Okta-locked from earlier failed attempts. An unlock/verification email was sent to
+     `ancient-leaf-2009@bugcrowdninja.com` — click it, then sign in.
+2. In A's console, open the **partner invite** (either the invite email that was sent to A's address, or
+   `Admin → Access Management → Partners → Invites` in tenant 801684 if A can see it).
+3. Accept the invite. A joins tenant 801684 with **role Admin**.
+4. With A now Admin of tenant 801684, open **Access Management → Users**, edit
+   `cold-sun-8106@bugcrowdninja.com`, set Role back to **Admin**, Save.
+5. Done — B is restored, and A can leave tenant 801684 again.
+
+### If the invite email is not in A's inbox
+The invite was created at `2026-12-03T12:33:09Z` and expires `2026-12-10`. Use
+`POST /accounts-partners/clients/account/partners/invite/resend` with B's token — but note B is now Builder
+and this endpoint returned 403, so a resend needs an Admin token. In that case the only route is:
+- WalkMe support (support@walkme.com) asking to restore the role on account 801684, or
+- A fresh Admin credential for tenant 801684 from the program.
+
+### What is NOT affected
+- Account A (801685) is untouched — still Admin of its own tenant.
+- All data in tenant 801684 is intact; only the role assignment on one user changed.
+- B still has full legitimate **Builder** access (content, templates, themes, editor config all return 200).
+- No other test artifact was destructive.
+
+### Lesson applied going forward
+Any test that mutates a role, permission, or membership will be preceded by a verified, tested rollback
+path in the same session. Role changes are now treated as destructive operations.
