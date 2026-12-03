@@ -927,3 +927,83 @@ ignored for tenancy. No IDOR, no mass assignment.
 
 ### Test artifacts (cleanup candidates, tenant B)
 Board views: `recon-view` (16097), `recon-capture` (16098), `recon-cross` (16099).
+
+---
+
+## PHASE 13 — TEMPLATES / SOLUTIONS GALLERY / WORKFLOWS (2026-12-03 14:10-14:20 UTC)
+
+### Template surface — the last stored-XSS candidate, closed
+```
+GET /templates/templates/getUserTemplates?systemId={systemId}
+```
+Returns design templates with a raw `css` field (12,753 bytes for `Balloon 1`) that is rendered in the
+player on customer sites. This is the same class as launcher CSS.
+
+**Tenant-owned template found**: `id 1166933`, `userId 4023169` (B's system), `name "Balloon 1"`.
+Full object keys: `balloonStyle, bbCode, categories, creationDate, css, entityType, html, id, imageUrl,
+isDefault, isTheme, lastUpdateDate, name, originalTemplateId, platform, shoutOutUiTemplateId, type, userId`
+
+**Why it is not exploitable:**
+- `html` field is **empty** (`''`) — no HTML injection vector
+- `isDefault: true`, `isTheme: true`, `originalTemplateId: 673762` — this is a **system-generated copy of a
+  built-in theme**, not attacker-authored content
+- `css` is a pure stylesheet (`.wm-design-template-1166933.walkme-custom-balloon-outer-div { ... }`),
+  no `url()` to attacker hosts, no `@import`
+- The template **write** endpoint is not on `api.walkmeqa.com`: `/templates/templates/{save,create,update,
+  delete,getById}` all 404 (`Resource not found`), and `/UiComponents/GetTemplatesImpl` (the POST variant
+  referenced in the multi-language SDK) is 404 on this gateway. Template authoring happens in the
+  **WalkMe Editor desktop app** (out of listed scope).
+
+Cross-tenant read: `getUserTemplates?systemId=4023170` → `[]`; `systemId=999` → `[]`; `systemId=1` → 404.
+Correctly scoped.
+
+### Solutions Gallery / Workflows — no API surface on this gateway
+`/solutions/gallery`, `/solutions/mysolutions`, `/solutions/sharedsolutions`, `/dap-center/workflows`,
+`/dap-center/requests`, `/workflows`, `/solutions`, `/tplgalmgmt/templates` → **all 404**.
+These apps are federated remotes that call their own services; the paths are not routed on
+`api.walkmeqa.com`. No surface to test from this gateway.
+
+## PHASE 13 VERDICT
+Template CSS/HTML is the last plausible stored-XSS surface and it is closed: no HTML content, system-
+generated default theme, no write endpoint in scope. Solutions Gallery and Workflows are not routed here.
+
+---
+
+## CUMULATIVE STATUS — 13 PHASES (2026-12-03)
+
+### Coverage
+- **1,840 JS files** scanned (33 shell chunks + 29 federation remotes + multi-language + builder-digest chunks)
+- **6 GraphQL services**: accounts-graphql, walkme-os-api, multilanguage-graphql, console-apps-metadata,
+  deepui (REST), builder-digest (REST)
+- **~90 distinct endpoints** across **18 backend services**
+- **2 live tenants** (A=801685, B=801684), both Admin, different accounts
+- **30+ cross-tenant BOLA/BFLA/mass-assignment attempts — all blocked**
+
+### Every vulnerability class tested
+| Class | Result |
+|---|---|
+| BOLA / IDOR (users, systems, accounts, deployables, notifications, views, stories, templates) | **Blocked** — 20+ endpoints |
+| BFLA / vertical (Admin vs Admin only — no low-priv account available) | **Not testable** |
+| Mass assignment (`userId`, `accountId`, `accountUserId`, `systemId` injection) | **Blocked** — 6 endpoints |
+| Privilege escalation via API keys | **Blocked** — scope not escalatable, cross-env rejected |
+| Cross-tenant write (glossary, languages, site config, publish, views) | **Blocked** — authz before validation |
+| Stored XSS (launcher CSS, template CSS/HTML, story content) | **No attacker-writable path in scope** |
+| SSRF (uploadFile, createQuickPreviewFile, XTM vendor config) | **No reachable fetch primitive** |
+| Auth bypass (SCIM, PAT, impersonation) | **Entitlement-gated / VPN-gated** |
+| GraphQL introspection / schema leak | Introspection off; field suggestions leak names only (P4) |
+| Public share link bypass | **Blocked** — "Everyone" = in-account only |
+| IDOR via MongoDB ObjectId | **Blocked** — scoped by subUserId |
+
+### Findings: 6 × P4, zero P1/P2/P3
+1. Cross-tenant **system-ID existence oracle** (500 exists-foreign vs 403 nonexistent) — **7 services**
+2. Internal infrastructure disclosure (`.private` hostnames, SAP canary cluster) in client configs
+3. `applications/scopes` + `getRoles` open to any authenticated user (global definitions)
+4. Partner invite role range validation gap (`99999`/`-1` accepted → null)
+5. `invite/validate` existence oracle (tenant-scoped, no timing differential)
+6. Raw MongoDB write results returned by notifications PUT (own-account only)
+
+### Honest bottom line
+WalkMe's QA console enforces tenant isolation consistently across every ID-parameterized endpoint tested,
+on reads **and** writes, with authorization running **before** input validation. No P1/P2/P3 was found in
+13 phases. The remaining untested classes require either a **non-Admin account** (for BFLA) or the
+**WalkMe Player / Editor** (out of listed scope).
