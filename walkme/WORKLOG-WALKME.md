@@ -515,3 +515,86 @@ Note `systemId: null` on a story created without a system — stories are accoun
 Stories/sharex is correctly authorized. Public sharing does not bypass authentication.
 Test artifact created in B's tenant: story `18b5113f-ece1-419b-a78d-28b1b903a801` (visibility EVERYONE) —
 cleanup candidate.
+
+---
+
+## PHASE 7 — THEMING / CSS INJECTION SURFACE (2026-12-03 13:10-13:15 UTC)
+
+### theme-manager surface
+```
+GET /theme-manager/systems/{systemId}/themes/selected/css?systemId={systemId}   <-- only working route
+```
+All other theme routes probed return `404 ItemNotFound`:
+`/themes`, `/themes/selected`, `/themes/list`, `/status`, and POST/PUT variants
+(`POST /systems/{id}/themes`, `PUT /systems/{id}/themes/selected`).
+The theme write contract is not exposed at these paths — the Theming app (`/themes`) failed to load in the
+browser (`ERR_ABORTED`), so the write flow could not be exercised.
+
+### CSS response is properly hardened
+```
+content-type: text/css; charset=utf-8
+content-security-policy: default-src 'none'
+x-content-type-options: nosniff
+server-timing: cdn-cache; desc=MISS
+```
+Body is a plain `:root { --colors_*: #hex }` variable block (2300 bytes, "Theme Blue"), no reflected input,
+no `url()`, no `@import`. Because it is served as `text/css` with `nosniff` and `default-src 'none'`, even
+an injected value could not execute as script. **No CSS-injection vector observed.**
+
+### Theme-manager cross-tenant oracle (already logged in Phase 4)
+`GET /theme-manager/systems/{id}/themes/selected/css` → 500 for existing-foreign, 403 for nonexistent.
+Same P4 oracle pattern as content-backend and multilanguage-graphql.
+
+## PHASE 7 VERDICT
+Theming surface is hardened. No write path reachable, no injection vector.
+
+---
+
+## CONSOLIDATED STATUS — 7 PHASES COMPLETE
+
+### Services / surfaces tested (all correctly authorized)
+1. accounts-graphql (18 queries, 16 mutations)
+2. accounts-identity-manager (users, idps, mfa, password reset, impersonation, scopes)
+3. accounts-partners (invite, validate, resend, delete)
+4. accounts-audit-log (user audit events, unbounded ranges)
+5. accounts-system-manager / accounts-subscription / feature-toggles
+6. content-backend (user-data, system-data, external-data, translate-deployables)
+7. deployables (13 getAll types, folders, collections)
+8. theme-manager
+9. templates
+10. chatbot/v2 (ActionBot: bots, conversations, users)
+11. wm-share-x (Stories: settings, users, shareItem byId, folders)
+12. multilanguage-graphql
+13. walkme-os-api
+14. console-apps-metadata (navigation, federation config)
+15. deepui (notifications, config-recommendation-engine)
+
+### Cross-tenant attempts: 20+ / 20+ blocked
+No BOLA, no BFLA, no cross-tenant read or write achieved anywhere.
+
+### All findings are P4 (not submittable under P1-P3-only rule)
+1. **System-ID existence oracle** (500 exists-foreign vs 403 nonexistent) — reproducible on 3 services
+   (content-backend, theme-manager, multilanguage-graphql). Reliable enumeration primitive, no data access.
+2. **Internal infrastructure disclosure** in client configs: `deployables.plat-qa.private`,
+   `walkme-os-api.plat-qa.private`, `walkme-os-api.walkme.private`,
+   `protean-sts.ppzw8jdyu0.protean.shoot.canary.k8s-hana.ondemand.com` (all non-resolving externally).
+3. **`applications/scopes` + `getRoles`** open to any authenticated user (global definitions only).
+4. **Partner invite role range validation gap** (`role: 99999` / `-1` accepted → stored null).
+5. **`invite/validate` existence oracle** (tenant-scoped, no timing differential).
+
+### Test artifacts to clean up
+Tenant B (801684): users `baseline2@example.com` (7019685), `inject2@example.com` (7019686); role `recon-custom-role` (81416); 8 partner invites; story `18b5113f-ece1-419b-a78d-28b1b903a801`.
+Tenant A (801685): API key `recon-test-key` (client `0oayc2poh4oesgfru5d7`).
+
+### Honest bottom line
+After 7 phases and ~40 distinct endpoints across 15 services, WalkMe's QA console has **solid tenant
+isolation and correct authorization on every ID-parameterized endpoint tested**. The only reproducible
+weakness is a P4 information oracle. No P1/P2/P3 found yet.
+
+### Remaining untested (for next round)
+- Surveys (builder + response submission — possible unauthenticated response endpoint)
+- Action Bar launchers (player-rendered content = stored XSS surface)
+- Multi-Language UI (translation projects/integrations)
+- Segment Manager, Smart Highlights, Workflows (dap-center)
+- Builder Assistant / AI recommendations
+- `walkme-os-api` `collection`/`folder` resolvers (currently 500 — retest if backend recovers)
