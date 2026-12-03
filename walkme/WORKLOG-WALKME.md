@@ -752,3 +752,59 @@ found so far. No bug.
 
 ### Test artifacts added
 Glossary term `recon-own-term` written to B's own account 801684 (cleanup candidate).
+
+---
+
+## PHASE 10 — EDITOR/RECORDER + PUBLISH PIPELINE (2026-12-03 13:35-13:45 UTC)
+
+### editor/Recorder surface (the Editor backend, reachable from console)
+```
+GET  /editor/Recorder/GetLauncherCustomImagesForEditor   -> 34 launcher templates w/ raw CSS
+GET  /editor/Recorder/GetLauncherHtmlShapesForEditor     -> HTML launcher shapes w/ raw CSS
+GET  /editor/Recorder/GetUserCloudStorage                -> "awsS3"
+GET  /editor/Recorder/GetUserSettings                    -> LibVersion, Languages, UserId
+GET  /editor/Recorder/GetEnvironments                    -> env list (Production/Test/...)
+GET  /editor/recorder/GetUserConfiguration?systemId=     -> full SiteConfiguration blob
+GET  /editor/recorder/IsThemingEnabled?systemId=         -> "True"
+POST /editor/recorder/SaveSiteConfiguration              -> {systemId, configurationString, isImpersonated, configurationData}
+POST /editor/recorder/EnableTheming                      -> {systemId, isImpersonated}
+POST /workflow-manager/workflow/update-and-publish       -> {systemId, userId, params, isImpersonated, impPassword?}
+GET  /workflow-manager/workflow/publish-status           -> ?trackingId=&systemId=
+POST /accounts-features-management/userFeature/updateUserFeatures
+```
+
+### Stored-XSS hypothesis — launcher CSS/HTML
+`GetLauncherCustomImagesForEditor` returns 34 templates, each with a raw `Css` field that is injected into
+the player on customer sites (e.g. `.custom-launcher-254759 { background-image: url(...) }`).
+`GetLauncherHtmlShapesForEditor` returns HTML launcher shapes with `Css` + `Text`.
+**All 34 templates are global**: `UserId` distribution is `{-1: 33, -999: 1}` — none are tenant-owned, so
+there is no tenant-authored CSS in this tenant to test injection against. The write endpoint for custom
+launcher images is not exposed on `api.walkmeqa.com` (only the `Get*ForEditor` reads are).
+**Cannot test stored XSS without a tenant-owned launcher.** Not a finding; noted as the highest-value
+surface if a tenant-owned launcher can be created.
+
+### Cross-tenant results — all blocked with explicit exception
+| Endpoint | Own system | Foreign system | Nonexistent |
+|---|---|---|---|
+| `GetUserConfiguration?systemId=` | 200 full SiteConfiguration | **`UnauthorizedSystemException`** | `WmApiException` |
+| `IsThemingEnabled?systemId=` | `True` | **`UnauthorizedSystemException`** | — |
+| `GetLauncherCustomImagesForEditor?systemId=` | 200 (34 templates) | **`UnauthorizedSystemException`** | — |
+| `SaveSiteConfiguration` (write) | 200 (WmServerException on bad payload) | **`UnauthorizedSystemException`** | — |
+| `EnableTheming` (write) | — | **`UnauthorizedSystemException`** | — |
+| `update-and-publish` (write) | — | **403 Forbidden resource** | — |
+| `publish-status` | 200 | **403 Forbidden** | 500 oracle |
+
+The Editor backend uses a distinct, explicit error contract
+(`{"ErrorMessage","ErrorObject":{"TransactionId","WmExceptionType"}}`) with
+`UnauthorizedSystemException` / `UnauthorizedSystemException` — authorization is enforced consistently on
+both reads and writes, including the publish pipeline.
+
+### Oracle now on a 7th service
+`workflow-manager/workflow/publish-status?systemId=` → 500 exists-foreign, 403 nonexistent.
+
+## PHASE 10 VERDICT
+Editor/Recorder and the publish pipeline are correctly authorized. Launcher CSS is a genuine stored-XSS
+surface but has no tenant-writable path reachable from this scope, and all existing templates are global.
+
+### Test artifacts
+`SaveSiteConfiguration` on own system returned WmServerException (no state change confirmed).
