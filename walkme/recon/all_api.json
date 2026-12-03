@@ -1,0 +1,820 @@
+{
+ "paths": {
+  "/accounts": [
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__2542.2ebf42ccb43832461bdc.js"
+  ],
+  "/accounts-partners/clients/account/partners": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/account/${e}": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/invite": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/invite/${e}": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/invite/resend": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/invite/validate": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/invites": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-partners/clients/account/partners/user/${A}": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts-system-manager/systemAppsConfigs": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/accounts/integrations/": [
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__2327.8f54943ead2e12cd6cf2.js"
+  ],
+  "/api-keys": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/api/chat": [
+   "data-apps.walkmeqa.com_dap-center_federated_remoteEntry.js__5326.8dc6c6ef0ce286c9.js"
+  ],
+  "/api/v1/authn": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/authn/introspect": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/authn/recovery/password": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/authn/recovery/token": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/authn/recovery/unlock": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/mostCommonlyUsedURL": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/api/v1/sessions/me": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v1/sessions/me/lifecycle/refresh": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/api/v2/": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__548.0bfda09893517fb7.js",
+   "data-apps.walkmeqa.com_dap-center_federated_remoteEntry.js__9620.6f2420a5f345d1df.js",
+   "data-apps.walkmeqa.com_discovery-client_federated_remoteEntry.js__3538.d614850bc8e55732.js",
+   "data-apps.walkmeqa.com_insights_federated_remoteEntry.js__3631.38cd8b6f1ab2b548.js",
+   "data-apps.walkmeqa.com_learning-management_federated_remoteEntry.js__2650.fb23dbda11308b02.js"
+  ],
+  "/api/v2/${t}": [
+   "3.bf385821f4a83c24.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__790.973741b8d9d6ba3f.js"
+  ],
+  "/deepui/api": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/deepui/api/am": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/deepui/api/am/op/completions": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__120.96440e1c58f8dc52.js",
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__60621.56f7a36028a30c62.js"
+  ],
+  "/deepui/api/am/op/embeddings": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__120.96440e1c58f8dc52.js"
+  ],
+  "/deepui/api/askme/ask": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__120.96440e1c58f8dc52.js"
+  ],
+  "/deepui/api/askme/ask/actionbar-retrieval": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__120.96440e1c58f8dc52.js"
+  ],
+  "/deepui/api/scim": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/deepui/api/walkmex-routing/agent/skills/recommend": [
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__120.96440e1c58f8dc52.js"
+  ],
+  "/graphql": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "/integration-center": [
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__2327.8f54943ead2e12cd6cf2.js"
+  ],
+  "/integrations": [
+   "183.b7bd4c6212538d44.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__2327.8f54943ead2e12cd6cf2.js"
+  ],
+  "/internalSubscriptions": [
+   "console.walkmeqa.com_tplgalmgmt_federated_remoteEntry.js__112.12e33bc56215f9f7.js"
+  ],
+  "/menu": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/menu/deploy/desktop": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/menu/integrations": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/menu/organizer": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/menu/settings": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/systems": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/systems-management/systems/all-systems": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/systems-requests": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/systems/all-systems/${A}": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/systems/all-systems/:id": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/systems/new": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/user-favorites": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/user-profile": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/users": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_react-router-dom_dist_index_js.17b53915e6f680ad6766.js"
+  ],
+  "/users-and-roles": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users-full": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users/": [
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_react-router-dom_dist_index_js.17b53915e6f680ad6766.js"
+  ],
+  "/users/:id": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users/access-requests": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users/manage": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users/manage/:id": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/users/matt": [
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_react-router-dom_dist_index_js.17b53915e6f680ad6766.js"
+  ],
+  "/users/new": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__277.f184347c81955eb7.js"
+  ],
+  "/userworkflows": [
+   "183.b7bd4c6212538d44.js"
+  ],
+  "/v1/authorize": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v1/input/": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__548.0bfda09893517fb7.js"
+  ],
+  "/v1/interact": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v1/logout": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v1/revoke": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v1/token": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v1/userinfo": [
+   "599.8ee7ccddc1a44f18.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__9410.9b4fcc7e9101f42ad4df.js",
+   "console.walkmeqa.com_segments-manager_federated_remoteEntry.js__599.27a43c76223f5907.js",
+   "console.walkmeqa.com_user-profile_federated_remoteEntry.js__599.d6fb5a8a53c1b7df.js",
+   "data-apps.walkmeqa.com_assistant_federated_remoteEntry.js__vendors-node_modules_wm-accounts-auth_dist_index_js.950c568f97b2c5e0fc14.js"
+  ],
+  "/v2/conversations/actionAutomation/${e}": [
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__2327.8f54943ead2e12cd6cf2.js"
+  ]
+ },
+ "hosts": {
+  "www.w3.org": 14435,
+  "github.com": 834,
+  "schemas.openxmlformats.org": 628,
+  "fonts.googleapis.com": 599,
+  "reactjs.org": 325,
+  "fonts.gstatic.com": 299,
+  "ajax.googleapis.com": 298,
+  "support.walkme.com": 271,
+  "schemas.microsoft.com": 247,
+  "mui.com": 179,
+  "reactrouter.com": 124,
+  "www.ag-grid.com": 96,
+  "localhost": 94,
+  "developer.mozilla.org": 93,
+  "tc39.es": 79,
+  "css-tricks.com": 77,
+  "momentjs.com": 76,
+  "api.walkmeqa.com": 71,
+  "purl.org": 61,
+  "fb.me": 60,
+  "redux.js.org": 56,
+  "api-qa.walkme.cloud.sap": 55,
+  "daypicker.dev": 45,
+  "html.spec.whatwg.org": 42,
+  "cdn.walkme.com": 41,
+  "bit.ly": 34,
+  "login.microsoftonline.com": 33,
+  "login.microsoftonline.us": 31,
+  "console.walkmeqa.com": 28,
+  "login.chinacloudapi.cn": 28,
+  "en.wikipedia.org": 27,
+  "ecma-international.org": 26,
+  "popper.js.org": 26,
+  "git.io": 25,
+  "redux-toolkit.js.org": 25,
+  "bugs.webkit.org": 25,
+  "console-qa.walkme.cloud.sap": 24,
+  "caniuse.com": 24,
+  "module-federation.io": 23,
+  "reactcommunity.org": 23,
+  "npms.io": 22,
+  "a": 21,
+  "floating-ui.com": 20,
+  "mdn.io": 19,
+  "ag-grid.com": 17,
+  "recharts.github.io": 17,
+  "dev.apollodata.com": 16,
+  "www.styled-components.com": 16,
+  "cdn.walkmeqa.com": 15,
+  "chrome.google.com": 15,
+  "addons.mozilla.org": 15,
+  "go.apollo.dev": 15,
+  "community.walkme.com": 15,
+  "auth.walkmeqa.com": 15,
+  "d3uc069fcn7uxw.cloudfront.net": 14,
+  "test": 14,
+  "cdn-qa.walkme.cloud.sap": 13,
+  "www.walkme.com": 13,
+  "bugs.chromium.org": 13,
+  "drafts.csswg.org": 12,
+  "logs.walkme.com": 12,
+  "json-schema.org": 12,
+  "example.com": 11,
+  "web-client.apps.walkmeqa.com": 11,
+  "bugzilla.mozilla.org": 10,
+  "player.vimeo.com": 10,
+  "editor.walkmeqa.com": 10,
+  "admin.walkmeqa.com": 10,
+  "web-client-qa.walkme.cloud.sap": 10,
+  "m2.material.io": 9,
+  "www.xfa.org": 9,
+  "admin-qa.walkme.cloud.sap": 9,
+  "docs.datadoghq.com": 9,
+  "stackoverflow.com": 8,
+  "quilljs.com": 8,
+  "www.datadoghq-browser-agent.com": 8,
+  "www.datad0g-browser-agent.com": 8,
+  "d20xtzwzcl0ceb.cloudfront.net": 8,
+  "www.ecma-international.org": 7,
+  "papi.walkmeqa.com": 7,
+  "console.walkme.com": 7,
+  "editor-qa.walkme.cloud.sap": 7,
+  "angular.dev": 7,
+  "contoso.sharepoint.com": 7,
+  "lodash.com": 6,
+  "ns.adobe.com": 6,
+  "papi-qa.walkme.cloud.sap": 6,
+  "logs.walkmeqa.com": 6,
+  "appsource.microsoft.com": 6,
+  "uii.walkme.com": 6,
+  "stuk.github.io": 6,
+  "graph.microsoft.com": 6,
+  "material-ui.com": 6,
+  "segment.com": 6,
+  "auth.idp-provider.com": 6,
+  "license.coscl.org.cn": 5,
+  "insights2-qa.walkme.cloud.sap": 5,
+  "api.walkme.com": 5,
+  "test.salesforce.com": 5,
+  "api.example.com": 5,
+  "cdn.jsdelivr.net": 5,
+  "walkmedemo.com": 5,
+  "chromewebstore.google.com": 5,
+  "date-fns.org": 5,
+  "sub.domain.tld": 5,
+  "your-company.com": 5,
+  "www.unicode.org": 4,
+  "www.youtube.com": 4,
+  "yarnpkg.com": 4,
+  "codesandbox.io": 4,
+  "s-c.sh": 4,
+  "insights2.walkmeqa.com": 4,
+  "react.i18next.com": 4,
+  "fetch.spec.whatwg.org": 4,
+  "logs.walkmedev.com": 4,
+  "eu-logs.walkme.com": 4,
+  "logs.walkme.cloud.sap": 4,
+  "eu-logs.walkme.cloud.sap": 4,
+  "docs.angularjs.org": 4,
+  "prosemirror.net": 4,
+  "console.walkmedev.com": 4,
+  "api.ns2-c01.walkmegov.com": 4,
+  "impersonation.walkmeqa.com": 4,
+  "material.io": 4,
+  "www.figma.com": 4,
+  "www.abc.com": 3,
+  "cdnjs.cloudflare.com": 3,
+  "jspdf.default.namespaceuri": 3,
+  "material.google.com": 3,
+  "www.wolframalpha.com": 3,
+  "meyerweb.com": 3,
+  "extguide.walkmeqa.com": 3,
+  "extguide-qa.walkme.cloud.sap": 3,
+  "eu-api.walkme.com": 3,
+  "api-us00.walkme.cloud.sap": 3,
+  "api-eu00.walkme.cloud.sap": 3,
+  "x": 3,
+  "www.eclipse.org": 3,
+  "esbench.com": 3,
+  "pas.windows.net": 3,
+  "login.partner.microsoftonline.cn": 3,
+  "microsoftgraph.chinacloudapi.cn": 3,
+  "pas.chinacloudapi.cn": 3,
+  "pasff.usgovcloudapi.net": 3,
+  "api2.walkmedev.com": 3,
+  "editorsite.walkmeqa.com": 3,
+  "editorsite-qa.walkme.cloud.sap": 3,
+  "getbootstrap.com": 3,
+  "material.angularjs.org": 3,
+  "facebook.github.io": 3,
+  "react-bootstrap.github.io": 3,
+  "usehooks.com": 3,
+  "es5.github.io": 3,
+  "d3js.org": 3,
+  "gitbrent.github.io": 3,
+  "view.officeapps.live.com": 2,
+  "underscorejs.org": 2,
+  "new.gramota.ru": 2,
+  "tools.ietf.org": 2,
+  "nodejs.org": 2,
+  "logs-qa.walkme.cloud.sap": 2,
+  "eu-auth.walkme.com": 2,
+  "auth.walkme.com": 2,
+  "jsperf.com": 2,
+  "infra.spec.whatwg.org": 2,
+  "developer.microsoft.com": 2,
+  "www.quirksmode.org": 2,
+  "code.google.com": 2,
+  "reactflow.dev": 2,
+  "gist.github.com": 2,
+  "api.walkmegov.com": 2,
+  "api-ca1.walkmedap.com": 2,
+  "api-us01.walkme.cloud.sap": 2,
+  "api-eu01.walkme.cloud.sap": 2,
+  "api.t01.walkmegov.com": 2,
+  "api.t02.walkmegov.com": 2,
+  "api.t03.walkmegov.com": 2,
+  "api.t04.walkmegov.com": 2,
+  "deployables.plat-qa.private": 2,
+  "walkme-os-api.plat-qa.private": 2,
+  "walkme-os-api.walkme.private": 2,
+  "next.mui.com": 2,
+  "dev.to": 2,
+  "ec.walkmeqa.com": 2,
+  "ec-qa.walkme.cloud.sap": 2,
+  "walkme--fullsb.sandbox.my.salesforce-sites.com": 2,
+  "issues.chromium.org": 2,
+  "sdk-configuration.": 2,
+  "react-select.com": 2,
+  "mathiasbynens.be": 2,
+  "mths.be": 2,
+  "subdomain.mysite.com": 2,
+  "foo.bar": 2,
+  "papi.walkme.com": 2,
+  "portal.learning.walkmeqa.com": 2,
+  "protean-sts.ppzw8jdyu0.protean.shoot.canary.k8s-hana.ondemand.com": 2,
+  "portal.qa.wmlearningarc.cloud.sap": 2,
+  "answers.microsoft.com": 2,
+  "dub.abc.com": 1,
+  "www.opensource.org": 1,
+  "jquery.org": 1,
+  "praleska.pro": 1,
+  "id.wikisource.org": 1,
+  "jv.wikipedia.org": 1,
+  "ta.wikipedia.org": 1,
+  "docs.closure-library.googlecode.com": 1,
+  "jedwatson.github.io": 1,
+  "www.google.com": 1,
+  "evil.com": 1,
+  "www.rubydoc.info": 1,
+  "localhost:9000": 1,
+  "attacker.controlled.server": 1,
+  "exemplo.com": 1,
+  "auth-qa.walkme.cloud.sap": 1,
+  "commonmark.org": 1,
+  "evilmartians.com": 1,
+  "builder-digest.walkmeqa.com": 1,
+  "eu-builder-digest.walkme.com": 1,
+  "builder-digest-us00.walkme.cloud.sap": 1,
+  "builder-digest-eu00.walkme.cloud.sap": 1,
+  "builder-digest-qa.walkme.cloud.sap": 1,
+  "builder-digest.walkme.com": 1,
+  "davidwalsh.name": 1,
+  "developers.google.com": 1,
+  "babeljs.io": 1,
+  "mermaid.live": 1,
+  "httpwg.org": 1,
+  "api.ejemplo.com": 1,
+  "url.spec.whatwg.org": 1,
+  "www.owasp.org": 1,
+  "www.thespanner.co.uk": 1,
+  "modernizr.com": 1,
+  "www.andismith.com": 1,
+  "w3c.github.io": 1,
+  "v8.dev": 1,
+  "www.whatwg.org": 1,
+  "electronjs.org": 1,
+  "errors.angularjs.org": 1,
+  "www.ibm.com": 1,
+  "pro.reactflow.dev": 1,
+  "docs.microsoft.com": 1,
+  "azuread.github.io": 1,
+  "login.windows-ppe.net": 1,
+  "login.microsoftonline.de": 1,
+  "aka.ms": 1,
+  "169.254.169.254": 1,
+  "editor2.walkmedev.com": 1,
+  "127.0.0.1:8096": 1,
+  "127.0.0.1:8091": 1,
+  "analytics.walkmeqa.com": 1,
+  "wm-preview-multilanguage.walkmeqa.com": 1,
+  "analytics-qa.walkme.cloud.sap": 1,
+  "wm-preview-multilanguage-qa.walkme.cloud.sap": 1,
+  "s3.walkmeusercontent.com": 1,
+  "insights2.walkme.com": 1,
+  "microsoftedge.microsoft.com": 1,
+  "workstation.walkmeqa.com": 1,
+  "playerserver.walkmeqa.com": 1,
+  "workstation-qa.walkme.cloud.sap": 1,
+  "playerserver-qa.walkme.cloud.sap": 1,
+  "v4.mui.com": 1,
+  "openjsf.org": 1,
+  "eev.ee": 1,
+  "peter.michaux.ca": 1,
+  "www.npmjs.com": 1,
+  "wonko.com": 1,
+  "lodash": 1,
+  "www.html5rocks.com": 1,
+  "developer.chrome.com": 1,
+  "ejohn.org": 1,
+  "requirejs.org": 1,
+  "samthor.au": 1,
+  "web-client.apps-qa.walkme.cloud.sap": 1,
+  "dequeuniversity.com": 1,
+  "angular.io": 1,
+  "res.cloudinary.com": 1,
+  "mysite.cloudinary.com": 1,
+  "ik.imagekit.io": 1,
+  "somepath.imgix.net": 1,
+  "web.dev": 1,
+  "ngrx.io": 1,
+  "www.webmproject.org": 1,
+  "aomediacodec.github.io": 1,
+  "eux-backoffice.qa.deepui.walkmernd.com": 1,
+  "data-apps.walkmeqa.com": 1,
+  "data-apps-qa.walkme.cloud.sap": 1,
+  "daneden.github.io": 1,
+  "react-redux.js.org": 1,
+  "mathworld.wolfram.com": 1,
+  "www.particleincell.com": 1,
+  "paulirish.com": 1,
+  "sub.dominio.tld": 1,
+  "soporte.walkme.com": 1,
+  "tu-empresa.com": 1,
+  "www.w3schools.com": 1,
+  "walkmekb.atlassian.net": 1,
+  "help.sap.com": 1,
+  "developer.walkme.com": 1,
+  "api.slack.com": 1,
+  "portal.azure.com": 1,
+  "api.learning.walkmeqa.com": 1,
+  "api.qa.wmlearningarc.cloud.sap": 1,
+  "training.walkme.com": 1,
+  "me.sap.com": 1,
+  "platform.cloud.coveo.com": 1,
+  "localhost:3000": 1,
+  "fallback.example.com": 1,
+  "x-builder.walkmedev.com": 1,
+  "x-builder.walkmeqa.com": 1,
+  "x-builder.walkme.com": 1,
+  "eu-x-builder.walkme.com": 1,
+  "localhost:9090": 1,
+  "localhost:4200": 1,
+  "eu-console.walkme.com": 1
+ },
+ "gql": {
+  "mutation:addCollection": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:archive": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:createQuickPreviewFile": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:createRole": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:createSubUser": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:deleteRole": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:deleteSubUser": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:editAccount": [
+   "data-apps.walkmeqa.com_insights_federated_remoteEntry.js__3631.38cd8b6f1ab2b548.js"
+  ],
+  "mutation:editRole": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:editSubUser": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:repositionDeployable": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:startArchive": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:startPublish": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "mutation:updateAiSettings": [
+   "3.bf385821f4a83c24.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__548.0bfda09893517fb7.js",
+   "data-apps.walkmeqa.com_learning-management_federated_remoteEntry.js__2650.fb23dbda11308b02.js"
+  ],
+  "mutation:updateSessionLifetime": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "mutation:uploadFile": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "query:GetUser": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__43852.3907ba0ee333e347.js"
+  ],
+  "query:getActions": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getAppsMetadata": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "query:getEnvironments": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "query:getImpersonator": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getLoggedInPartner": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getLoggedInUser": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getMyAccountAdmins": [
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__548.0bfda09893517fb7.js"
+  ],
+  "query:getOriginalUser": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getPublishProgress": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "query:getRoles": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getSessionLifetime": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getSystemSettings": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getUserPlayerInfo": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ],
+  "query:getUsers": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:getUsersByIds": [
+   "3.bf385821f4a83c24.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js",
+   "console.walkmeqa.com_systems-management_federated_remoteEntry.js__548.0bfda09893517fb7.js"
+  ],
+  "query:searchUsersByEmailExpression": [
+   "3.bf385821f4a83c24.js",
+   "builder-digest.walkmeqa.com_remoteEntry.js__190.dbc24ca37a096a789b2e.js",
+   "console.walkmeqa.com_action-bar-client_federated_remoteEntry.js__504.1b37dcc62cd19d36.js",
+   "console.walkmeqa.com_content-manager_federated_remoteEntry.js__6334.b3f04fdea0ab4289.js",
+   "console.walkmeqa.com_integration-center_federated_remoteEntry.js__3296.2d872cd972be48b8546b.js",
+   "console.walkmeqa.com_sharex_federated_remoteEntry.js__6052.7640563c2d02cc272fdb.js"
+  ],
+  "query:userSettings": [
+   "web-client.apps.walkmeqa.com_actionbot_federated_remoteEntry.js__9093.bfa495e4712d01e0.js"
+  ]
+ },
+ "gqlbody": {
+  "mutation:createRole": "mutation createRole($role: CreateRoleDTO!) {\n    createRole(role: $role) {\n      id\n      displayName\n      accountId\n      description\n      shortDescription\n      permissions {\n        actionKey\n        permission\n        resourceId\n        actionPermissions {\n          permission\n          permissionDisplayName\n        }\n      }\n    }\n  }",
+  "mutation:createSubUser": "mutation createSubUser($subUser: CreateSubUserDTO!) {\n    createSubUser(subUser: $subUser) {\n      id\n      email\n      firstName\n      lastName\n      status\n      userAccountTag\n      lastLoginDate\n      idpNameId\n      attachedIdpId\n      role {\n        id\n        displayName\n        permissions {\n          actionKey\n          permission\n        }\n      }\n      systems(associatedSystems: true) {\n        id\n        displayName\n        associatedSystem {\n          id\n        }\n      }\n      hasBusinessDomain\n      businessDomainId\n    }\n  }",
+  "mutation:deleteRole": "mutation deleteRole($role: DeleteRoleDTO!) {\n    deleteRole(role: $role) {\n      id\n    }\n  }",
+  "mutation:deleteSubUser": "mutation deleteSubUser($subUser: DeleteSubUserDTO!) {\n    deleteSubUser(subUser: $subUser) {\n      id\n      firstName\n      lastName\n      accountId\n    }\n  }",
+  "query:getSessionLifetime": "query getSessionLifetime {\n    getUser {\n      id\n      account {\n        id\n        inactivityTimeInMinutes\n      }\n    }\n  }",
+  "query:getActions": "query getActions {\n    getActions {\n      id\n      key\n      displayName\n      parentActionKey\n      dependencyActionKey\n      category\n      displayPriority\n      permissions\n      tooltipText\n      actionPermissions {\n        permission\n        permissionDisplayName\n      }\n    }\n  }",
+  "query:getImpersonator": "query getImpersonator {\n    getUser {\n      id\n      impersonator {\n        id\n        email\n        account {\n          id\n        }\n      }\n    }\n  }",
+  "query:getLoggedInPartner": "query getLoggedInPartner {\n        getAccount {\n            partner {\n                id\n                guid\n                systems {\n                    id\n                    displayName\n                    type\n                    name\n                    systemTypeKey\n                    guid\n                    clientIdVariable\n                    clientSystemMappings {\n                        clientGuid\n                        clientId\n                        partnerGuid\n                        envId\n                    }\n                }\n                clients {\n                    id\n                    guid\n                    name\n                    creationDate\n                    systems {\n                        id\n                        displayName\n                        guid\n                        creationDate\n                        name\n                        environments {\n                            name\n                            path\n                            id\n                            userId\n                            isDev\n                        }\n                    }\n                    users {\n                        id\n                        email\n                        status\n                        creationDate\n                        lastLoginDate\n                        systems {\n                            id\n                            displayName\n                            guid\n                            name\n           ",
+  "query:getLoggedInUser": "query getLoggedInUser {\n    getUser {\n      id\n      email\n      firstName\n      lastName\n      status\n      userAccountTag\n      hasAssociatedAccounts\n      idpNameId\n      attachedIdpId\n      lastLoginDate\n      account {\n        id\n        guid\n        email\n        name\n        features {\n          names\n        }\n        types\n      }\n      role {\n        id\n        displayName\n        permissions {\n          actionKey\n          permission\n        }\n      }\n      isBackoffice\n      impersonator {\n        id\n        email\n        firstName\n        lastName\n        account {\n          id\n          name\n          email\n          features {\n            names\n          }\n        }\n      }\n      hasBusinessDomain\n      businessDomainId\n    }\n  }",
+  "query:getOriginalUser": "query getOriginalUser {\n    getOriginalUser {\n      id\n      email\n      firstName\n      lastName\n      account {\n        id\n        email\n        features {\n          names\n        }\n      }\n      role {\n        id\n        displayName\n        permissions {\n          actionKey\n          permission\n        }\n      }\n      isBackoffice\n      impersonator {\n        id\n        email\n      }\n    }\n  }",
+  "query:getRoles": "query getRoles {\n    getRoles {\n      id\n      displayName\n      accountId\n      description\n      shortDescription\n      permissions {\n        actionKey\n        permission\n        resourceId\n        actionPermissions {\n          permission\n          permissionDisplayName\n        }\n      }\n    }\n  }",
+  "query:getSystemSettings": "query getSystemSettings {\n    getSystemsSettings {\n      id\n      name\n      displayName\n      icons {\n        highRes\n      }\n      category {\n        id\n        type\n        displayName\n      }\n      regexp\n      showInAdminCenter\n    }\n  }",
+  "query:getUsersByIds": "query getUsersByIds($ids: [Int!]!) {\n    getUsersByIds(ids: $ids) {\n      userAccountTag\n      id\n      email\n      firstName\n      lastName\n      account {\n        id\n        email\n        name\n        guid\n      }\n      role {\n        id\n        displayName\n      }\n      systems {\n        id\n        email\n        displayName\n        guid\n        systemTypeKey\n        platforms {\n          id\n          email\n          guid\n          platformName\n          platformTypeId\n        }\n      }\n    }\n  }",
+  "query:getUsers": "query getUsers {\n    getUsers {\n      id\n      email\n      firstName\n      lastName\n      status\n      lastLoginDate\n      idpNameId\n      userAccountTag\n      attachedIdpId\n      role {\n        id\n        displayName\n        permissions {\n          actionKey\n          permission\n        }\n      }\n      systems(associatedSystems: true) {\n        id\n        displayName\n        associatedSystem {\n          id\n        }\n      }\n      hasBusinessDomain\n      businessDomainId\n    }\n  }",
+  "query:searchUsersByEmailExpression": "query searchUsersByEmailExpression($expression: String!) {\n    searchUsersByEmailExpression(expression: $expression) {\n      userAccountTag\n      id\n      email\n      firstName\n      lastName\n      account {\n        id\n        email\n        name\n        guid\n      }\n      role {\n        id\n        displayName\n      }\n      systems {\n        id\n        email\n        displayName\n        guid\n        systemTypeKey\n        platforms {\n          id\n          email\n          guid\n          platformName\n          platformTypeId\n        }\n      }\n    }\n  }",
+  "mutation:editRole": "mutation editRole($role: EditRoleDTO!) {\n    editRole(role: $role) {\n      id\n      displayName\n      accountId\n      description\n      shortDescription\n      permissions {\n        actionKey\n        permission\n        resourceId\n        actionPermissions {\n          permission\n          permissionDisplayName\n        }\n      }\n      permissionsAdded {\n        actionKey\n        permission\n        resourceId\n      }\n      permissionsRevoked{\n        actionKey\n        permission\n        resourceId\n      }\n    }\n  }",
+  "mutation:updateSessionLifetime": "mutation updateSessionLifetime(\n    $sessionLifetime: UpdateAccountSessionLifetime!\n  ) {\n    updateSessionLifetime(sessionLifetime: $sessionLifetime) {\n      id\n      inactivityTimeInMinutes\n    }\n  }",
+  "mutation:editSubUser": "mutation editSubUser($subUser: EditSubUserDTO!) {\n    editSubUser(subUser: $subUser) {\n      id\n      email\n      firstName\n      lastName\n      status\n      userAccountTag\n      lastLoginDate\n      idpNameId\n      attachedIdpId\n      changes\n      changedValues{\n        type,\n        values{\n          name,\n          value\n        }\n      }\n      role {\n        id\n        displayName\n        permissions {\n          actionKey\n          permission\n        }\n      }\n      systems(associatedSystems: true) {\n        id\n        displayName\n        associatedSystem {\n          id\n        }\n      }\n      hasBusinessDomain\n      businessDomainId\n    }\n  }",
+  "mutation:editAccount": "mutation editAccount($accountId: Int!, $aiSettings: AISettingsDTO!) {\n    editAccount(account: { accountId: $accountId, aiSettings: $aiSettings }) {\n      id\n    }\n  }",
+  "mutation:repositionDeployable": "mutation repositionDeployable($params: RepositionDeployableInput!) {\n    repositionDeployable(params: $params) {\n      orderMapping {\n        Id\n        OrderIndex\n      }\n    }\n  }",
+  "mutation:uploadFile": "mutation uploadFile($fileData: FileData!, $isImpersonated: Boolean!) {\n    uploadFile(fileData: $fileData, isImpersonated: $isImpersonated)\n  }",
+  "query:getUserPlayerInfo": "query getUserPlayerInfo($isImpersonated: Boolean!) {\n    userPlayerInfo(isImpersonated: $isImpersonated) {\n      Id\n      UserId\n      UserGuid\n      IsEnabled\n      PlayerPackageId\n      LibVersion\n      TemplateVersion\n      IsHttps\n      TriangleFilename\n      WidgetFilename\n      DataFilename\n      WalkMeConfigFilename\n      DefaultLangName\n      EnvironmentId\n      AbTestingOn\n      PlayerServer\n      CdnServer\n      SettingsServer\n      EventServer\n      PapiServer\n      RapiServer\n      PreLibJs\n      PostLibJs\n      Storage\n      LastPublishDate\n      LiveLibVersion\n      SettingsCacheSeconds\n      DataVersion\n      IgnoreFixedVersion\n      PublishEmailNotifications\n      BackupOldFiles\n      InjectPreLibInEditor\n      SelfHostedUrl\n      SelfHostedMethod\n      WaitDocumentReady\n      PublishId\n      BundleId\n      CustomCssFileName\n      JQueryVersion\n    }\n  }",
+  "query:userSettings": "query userSettings($isImpersonated: Boolean!) {\n    userSettings(isImpersonated: $isImpersonated) {\n      UserId\n      LibVersion\n      PageScriptVersion\n      TemplateVersion\n      Languages\n      SiteConfiguration\n      JQueryVersion\n      IsEnterprise\n      LastSystemId\n      SystemIds\n      FirstLoginDate\n      AccountUser\n      LoggedInUser\n      IsImpersonated\n      AccessibilityGeneral\n      Account\n    }\n  }",
+  "mutation:addCollection": "mutation addCollection(\n    $groupName: String!\n    $collectionType: String!\n    $isImpersonated: Boolean!\n  ) {\n    addCollection(\n      groupName: $groupName\n      collectionType: $collectionType\n      isImpersonated: $isImpersonated\n    ) {\n      Id\n      Guid\n      ResourceId\n      UserId\n      Name\n      OrderIndex\n      Settings\n      ShouldDelete\n      EnvironmentId\n      UserLanguageId\n      PublishStatus\n      IsModified\n      DeployableSystems\n      PublishDataByEnvs\n      GroupType\n      LinkedDeployables\n      CollectionType\n      CollectionDeployables\n    }\n  }",
+  "mutation:archive": "mutation archive(\n    $environmentId: Int!\n    $checkedItemsIds: String!\n    $notify: Boolean!\n    $isImpersonated: Boolean!\n  ) {\n    archive(\n      environmentId: $environmentId\n      checkedItemsIds: $checkedItemsIds\n      notify: $notify\n      isImpersonated: $isImpersonated\n    ) {\n      Archive\n    }\n  }",
+  "query:getAppsMetadata": "query getAppsMetadata($openHiddenToAllUsers: Boolean!) {\n    appsMetadata(openHiddenToAllUsers: $openHiddenToAllUsers) {\n      name\n      description\n      icon\n      iframeUrl\n      route\n      settings\n      showInNavigation\n    }\n  }",
+  "mutation:createQuickPreviewFile": "mutation createQuickPreviewFile($params: CreateQuickPreviewFileInput!) {\n    createQuickPreviewFile(params: $params) {\n      content\n      status\n      success\n      Success\n      FileName\n      FullFileName\n      isMigration\n    }\n  }",
+  "mutation:startPublish": "mutation startPublish($input: StartPublishInput!) {\n    startPublish(input: $input) {\n      content\n      success\n      statusCode\n    }\n  }",
+  "mutation:startArchive": "mutation startArchive($input: StartPublishInput!) {\n    startArchive(input: $input) {\n      content\n      success\n      statusCode\n    }\n  }",
+  "query:getPublishProgress": "query getPublishProgress($transactionId: String!) {\n    getPublishProgress(transactionId: $transactionId) {\n      statusCode\n      content\n      success\n    }\n  }",
+  "query:getEnvironments": "query getEnvironments {\n    environments {\n      Id\n      UserId\n      Name\n      Path\n      IsDev\n    }\n  }",
+  "mutation:updateAiSettings": "mutation updateAiSettings($input: UpdateAiSettingsDTO!) {\n    updateAiSettings(input: $input) {\n      account {\n        id\n        aiSettings {\n          isEnabled\n          isEntitled\n          authoring\n          analytics\n        }\n      }\n      errors\n    }\n  }",
+  "query:getMyAccountAdmins": "query getMyAccountAdmins {\n    getMyAccountAdmins\n  }",
+  "query:GetUser": ",{query:\"\\n  query GetUser {\\n    getUser {\\n      systems {\\n        id\\n        aiSettings { isEnabled }\\n      }\\n    }\\n  }\\n\",variables:{}}).then(e=>{var a,s;return(null!=(a=null==(s=e.data.data.getUser)?void 0:s.systems)?a:[]).reduce((e,a)=>{var s;return null!=a.id&&(e[a.id]=Boolean(null==(s=a.aiSettings)?void 0:s.isEnabled)),e},{})}),enabled:!(null==a||!a.guid||!t),staleTime:6e4,cacheTime:12e4});return Object.assign({},n,{isLoading:n.isInitialLoading,refetch:n.refetch})},aa={},sa=Ve.rQ.onDemandAI,ta=\"MobileWeb\",na=(e,a,s)=>{var t,n;if(null==e.id||null==s)return!1;if(!((e=>{var a,s;return null!=(a=null==(s=e.featureFlags)||null==s.some?void 0:s.some(e=>e.flagName===sa))&&a})(e)||(0,Je.WB)(sa,e.id)))return!1;return!(null!=(t=null==(n=a[e.id])||null==(n=n.excluded)?void 0:n[Re.hx])?t:[]).includes(s)},la=(e,a)=>{let s=!1;const t=Object.assign({},e);return Object.entries(a).forEach(([a,n])=>{const l=Number(a);l in e||(t[l]=n,s=!0)}),s?t:e},ia=(e,a,s)=>null!=e.id&&e.id in a?a[e.id]:na(e,{},s),ra=()=>{const e=(0,ie.vc)(ce.P3),a=(0,ie.vc)(ce.dt),s=(0,t.useRef)(!1),[n,l]=(0,t.useState)(\"\"),[i,r]=(0,t.useState)(\"\"),[o,d]=(0,t.useState)(null),[c,u]=(0,t.useState)(1),_=(0,Ze.YQ)(e=>{const a=e.trim();r(a.length>=2?a:\"\"),u(1)},500),h=(0,t.useCallback)(e=>{l(e),_(e)},[_]),p=(0,t.useCallback)(e=>{d(e),u(1)},[]),[m,g]=(0,t.useState)({}),[b,v]=(0,t.useState)({}),C=(0,t.useRef)(b);(0,t.useEffect)(()=>{C.current=b},[b]);const y=null==a?void 0:a.Id,P=(0,t.useMemo)(()=>(null!=e?e:[]).filter"
+ }
+}

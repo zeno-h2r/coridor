@@ -1,0 +1,176 @@
+{
+ "https://data-apps.walkmeqa.com/learning-management/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 172,
+  "got": 46,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/dap-center/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 64,
+  "got": 44,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/discovery-client/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 63,
+  "got": 43,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/systems-management/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 37,
+  "got": 37,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/insights-integration-center/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 35,
+  "got": 26,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/integration-center/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 35,
+  "got": 35,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/tplgalmgmt/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 13,
+  "got": 13,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/content-manager/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 45,
+  "got": 45,
+  "exposes": []
+ },
+ "https://workstation.walkmeqa.com/console/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/smart-highlights/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 14,
+  "got": 13,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/insights/reports/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 45,
+  "got": 32,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/insights/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 58,
+  "got": 42,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/performance-dashboard/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 26,
+  "got": 25,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/sharex/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 77,
+  "got": 77,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/menu-organizer/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/data-platform/unified-identity/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/theme/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 15,
+  "got": 15,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/shell-agent/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://builder-digest.walkmeqa.com/remoteEntry.js": {
+  "http": "200",
+  "declared": 28,
+  "got": 28,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/uii-client/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 40,
+  "got": 31,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/assistant/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 44,
+  "got": 44,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/user-profile/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 21,
+  "got": 21,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/action-bar-client/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 41,
+  "got": 41,
+  "exposes": []
+ },
+ "https://web-client.apps.walkmeqa.com/actionbot/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 593,
+  "got": 574,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/segments-manager/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 18,
+  "got": 18,
+  "exposes": []
+ },
+ "https://web-client.apps.walkmeqa.com/explore-userworkflows/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://console.walkmeqa.com/multi-language/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://communication-center.walkmeqa.com/federated/remoteEntry.js": {
+  "http": "200",
+  "declared": 0,
+  "got": 0,
+  "exposes": []
+ },
+ "https://data-apps.walkmeqa.com/data-platform/data-ai/remoteEntry.js": {
+  "http": "200",
+  "declared": 26,
+  "got": 25,
+  "exposes": []
+ }
+}
