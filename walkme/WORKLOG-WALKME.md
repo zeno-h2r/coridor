@@ -373,3 +373,86 @@ File upload is dead-ended (backend unreachable). Impersonation service is VPN-ga
    createQuickPreviewFile, deployables). Enumerate its Query fields via error-suggestion where possible.
 3. Re-check the system-ID oracle against any endpoint that RETURNS data (not just existence) — that is
    where it would upgrade from P4 to a real finding.
+
+---
+
+## PHASE 5 — ACTIONBOT / LEARNING ARC / walkme-os-api ENUMERATION (2026-12-03 12:50-13:00 UTC)
+
+### ActionBot (chatbot/v2) — CLEAN
+Surface (from driving `/actionbot/bots` UI):
+```
+GET /chatbot/v2/users/current
+GET /chatbot/v2/bots?systemGuid={guid}
+GET /chatbot/v2/conversations?env=&isPrivacyModeEnabled=&systemGuid={guid}
+GET /deployables-data/launcher/{systemId}?light=true
+```
+- `bots?systemGuid=` with own guid → 200 `[]`; with garbage/foreign guids → **403 "No access to the requested system"**. Correctly authorized.
+- `conversations/{id}` → 404 `"Conversation with provided id does not exist"` for every id tried (1,2,100,1000,74435). No IDOR.
+- `users/{id}` → route does not exist (404 Cannot GET).
+- `users/current` returns a **synthesized internal identity**, not the real account email:
+  `{"id":74435,"email":"bc_cold-sun-810_walkmelearni_ad8b@walkme.com","role":"user","walkmeUserId":"4023169","userGuid":"5a44e3e1bf6b440bb9d2945be7d608fe",...}`
+  This is a chatbot-scoped pseudonymous identity (derived from account name + a hash suffix), not PII
+  disclosure of a real person. **Not a finding.**
+
+### walkme-os-api Query enumeration
+Confirmed live Query roots: `environments`, `appsMetadata`, `userPlayerInfo`, `userSettings`,
+`folder(params: DeployableInput!)`, `collection(params: DeployableInput!)`.
+`DeployableInput` = `{deployableId: Int!, environmentId: Int!, isLight: Boolean!, isImpersonated: Boolean!}`
+(leaked via GRAPHQL_VALIDATION_FAILED).
+
+**`collection` / `folder` resolvers are BROKEN, not exploitable**: every call returns
+`{"message":"Unspecified error occured.","code":"500"}` — including for B's OWN deployable id 24967341
+across environmentId 0/3/95/-1/99999. Because the resolver fails identically for own and foreign IDs,
+there is no differential to exploit and no data returned. **Closed.** (Worth re-testing if WalkMe fixes it,
+since the input is a raw `deployableId` with no tenant scoping visible in the schema.)
+
+### deployables REST write verbs
+- `/deployables/folders/create|add`, `/deployables/collection/create`, `/deployables/content/create` → 404
+  (routes don't exist)
+- `/deployables/folders/save` → 500 `{"status":500,"error":"FoldersProxyError"}` — backend proxy error,
+  no write achieved. Real contract not in the client bundle (bundle uses `folders/getAll` only).
+
+### Learning Arc — separate host, mostly gated
+- `learning-management` remote config leaks: new OAuth client `0oa1jbxtj0LDBWqyv5d7`, app id
+  `73480644-b707-407c-90cd-5c10b3290a7d`, Datadog RUM client `puba86e884946b0adfc5e8e0fbd2ca94d3f`,
+  portal `https://portal.learning.walkmeqa.com`.
+- **`https://protean-sts.ppzw8jdyu0.protean.shoot.canary.k8s-hana.ondemand.com`** — SAP BTP canary
+  cluster hostname disclosed in client config. **Does not resolve in public DNS** (verified, curl code 6).
+  Internal-only. P4 informational.
+- `upload.learning.walkmeqa.com` → 401 `AuthenticationRequired` (S3/GCS-style XML error) on every path.
+- `portal.learning.walkmeqa.com` → 200, serves the learning portal SPA.
+- New OAuth client `0oa1jbxtj0LDBWqyv5d7`: only `authorization_code` + `implicit` grants
+  (`unauthorized_client` for password and client_credentials). No escalation.
+
+### OAuth client inventory so far (all `authorization_code` + `implicit` only)
+| client_id | Where found | Grants |
+|---|---|---|
+| `18ed5aba551f45b99d99c0e408ab6075` | console config.js | code, implicit |
+| `0oa1jbxtj0LDBWqyv5d7` | learning-management remote | code, implicit |
+| `0oayc2poh4oesgfru5d7` | API key created in A's tenant | client_credentials (scoped) |
+
+## RUNNING VERDICT AFTER 5 PHASES
+Everything tested so far is **correctly authorized**. Tenant isolation holds on:
+accounts-graphql, identity-manager, partners, audit-log, content-backend, deployables, theme-manager,
+templates, chatbot/v2, multilanguage-graphql, walkme-os-api.
+
+Only P4-level observations accumulated (none submittable under P1-P3-only):
+1. System-ID existence oracle (500 vs 403) on 3 services — reliable enumeration primitive
+2. Internal `.private` / canary k8s hostnames in client config
+3. `applications/scopes` + `getRoles` open to any authenticated user
+4. Partner invite role range validation gap
+5. `invite/validate` existence oracle (tenant-scoped)
+
+## WHAT IS STILL UNTESTED (next targets, in order)
+1. **Surveys** (`/surveys`) — builder + responses; response submission may be unauthenticated
+2. **Stories / sharex** (`/sharex`) — public share links are a classic unauthenticated-access vector
+3. **Multi-Language UI** (`/multi-language`) — translation projects/integrations
+4. **Theming** (`/themes`) — CSS injection into published player (stored XSS surface)
+5. **Segment Manager / Smart Highlights / Workflows (dap-center)**
+6. **Action Bar launchers** — launcher content is rendered in the player on customer sites (XSS surface)
+7. **Builder Assistant / AI** (`/assistant`) — recommendations + tickets
+8. Re-test `collection`/`folder` resolvers if backend recovers
+
+**Priority reasoning**: sharex public links (#2) and player-rendered content (#4, #6) are the two places
+where a real P1-P3 could live, because both cross a trust boundary from "authenticated tenant user" to
+"anyone on the internet" or "any end user on a customer site".
