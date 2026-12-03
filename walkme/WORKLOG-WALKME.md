@@ -170,3 +170,94 @@ testing below was therefore done single-account (A = Admin) using ID substitutio
 3. Partner invite/accept flow — attempt to create a partner account and test cross-account reach.
 4. `impersonation.walkmeqa.com` service probe.
 5. AI surface (`askme`, `walkmex-routing`) — prompt injection with real business impact only.
+
+---
+
+## PHASE 3 — CROSS-TENANT TESTING WITH BOTH ACCOUNTS (2026-12-03 12:30-12:40 UTC)
+
+### Account B is now working
+- Password `Hevo@3/21zeno` (NOT `...zeno2` — the first variant in the operator's message was wrong).
+- B: userId 7013017, **accountId 801684**, role Admin (id 6), account name `BC_cold-sun-8106`
+- A: userId 7013018, **accountId 801685**, role Admin (id 6), account name `BC_ancient-leaf-2009`
+- **Both are Admin but in DIFFERENT tenants.** This is the correct setup for cross-tenant testing.
+
+### Session handling (critical for reproducibility)
+- Okta logout revokes the access token server-side immediately. Logging out of A kills A's token.
+- Only ONE Okta session can be live in the browser at a time (single cookie jar).
+- Working method: log in, grab `sessionStorage["okta-token-storage"]`, transport as base64, then run all
+  tests for that account in one burst before switching.
+- Okta lockout is real: repeated failed logins lock the account and trigger "Unlock account?" +
+  "Send email verification". A got locked once during this session and needed an unlock email.
+
+### CROSS-TENANT MATRIX — B (acct 801684) attacking A (acct 801685)
+| # | Test | Result |
+|---|---|---|
+| 1 | `getUsersByIds(ids:[7013018])` — A's user | **BLOCKED** `Forbidden resource` |
+| 2 | `searchUsersByEmailExpression("ancient-leaf-2009@...")` | **BLOCKED** `Forbidden resource` |
+| 3 | `searchUsersByEmailExpression("*")` wildcard | **BLOCKED** `Forbidden resource` |
+| 4 | `GET /accounts/impersonation/restrict?targetAccountId=801685` | **BLOCKED** 403 |
+| 5 | `POST /account/users/7013018/password/reset` | **BLOCKED** `User Not belongs to requested account` |
+| 6 | `getUsers` | Returns only B's own user — correctly scoped |
+| 7 | `GET /account/users` | Returns only acct 801684 rows |
+| 8 | Feature flags `?accountId=801685` | 403 (also 403 for own — entitlement gate) |
+| 9 | `createRole` with `accountId:801685` | **REJECTED** — field not in `CreateRoleDTO` |
+| 10 | `createSubUser` with `accountUserId:7013018` | Accepted but **user created in B's tenant** — field ignored, not a vector |
+| 11 | `createSubUser` with `accountId:801685` | **REJECTED** — field not in DTO |
+| 12 | Audit log `?accountId=801685` | Ignored — returns only 801684 events |
+| 13 | Audit log unbounded `from=0&to=9999999999999` | 30 events, **100% accountId 801684** — correctly scoped |
+| 14 | Partner `DELETE .../partners/account/801685` | 200 but **no-op** (also 200 for nonexistent id 999999) |
+| 15 | `invite/validate` cross-tenant | Tenant-scoped only |
+
+**Verdict: WalkMe's tenant isolation is solid.** 15/15 cross-tenant attempts blocked or no-op.
+
+### Confirmed working (intended) functionality — NOT bugs
+- `POST /accounts-partners/clients/account/partners/invite` `{email, role, systems[]}` → 201, creates a
+  partner invite **in the caller's own tenant**. Verified in UI (Activity Log shows
+  "X invited as partner user under the account BC_cold-sun-8106") and via `GET .../partners/invites`.
+- `createRole` `{displayName, permissions[]}` → creates custom role in own tenant (created id 81416).
+  Note: `description`/`shortDescription` are NOT in the live `CreateRoleDTO` despite being in the bundle.
+- `createSubUser` `{email, firstName, lastName, roleId}` → creates user in own tenant (ids 7019685/7019686).
+- `GET /accounts-audit-log/account/audit/users?from=&to=` → full audit events for own tenant:
+  `eventId, timestamp, accountId, accountName, userId, userEmail, isImpersonated, impersonatorEmail, ip,
+  userAgent, geoCountry/Continent/Region/City, path, httpMethod, statusCode, actionDescription,
+  actionDisplayName, actionType, additionalInfo, systemId, systemGuid, isBackoffice, isSecondary`
+
+### P4 / NOT REPORTABLE (honest assessment, per P1-P3-only rule)
+1. **Partner invite role validation gap** — `role: 99999` and `role: -1` accepted (201), stored with
+   `role: null`. `role: "6"` (string) also accepted and coerced. Type/format validation is present
+   (`role` object → 400, missing → 400, `"6 OR 1=1"` → 400). Impact: creates a broken invite row in your
+   own tenant. **No cross-tenant effect. P4.**
+2. **`invite/validate` existence oracle** — distinguishes `invite not expired` vs `invite not found` for
+   arbitrary emails. Timing is identical (0.40-0.43s both), so no blind enumeration advantage. Scoped to
+   caller's own tenant. **P4.**
+3. **`DELETE .../partners/account/{id}` always 200** — returns 200 for nonexistent ids, so it is a no-op
+   stub that leaks nothing. **Not a bug.**
+4. **`GET /accounts-identity-manager/applications/scopes` has no RBAC** — any authenticated user gets the
+   full permission catalogue. Info-only, no tenant data. **P4.**
+5. **`getRoles` returns all 9 global roles** with full permission trees to any authenticated user. Global
+   definitions, not tenant data. **P4.**
+
+### Schema notes learned (for future requests)
+- `CreateSubUserDTO`: `email, firstName, lastName, roleId` (NOT `role`), optional `accountUserId`
+- `CreateRoleDTO`: `displayName, permissions[]` (NOT `description`/`shortDescription`/`accountId`)
+- `EditAccountDTO`: does NOT accept `aiSettings` — the `editAccount` mutation in the insights bundle is
+  stale vs the live schema. Could not find the live shape (introspection disabled).
+- GraphQL introspection is **disabled** (`GraphQL introspection is not allowed by Apollo Server`)
+- `getMyAccountAdmins` returns `[String!]!` (scalar list, no subfields)
+- Three GraphQL services: `accounts-graphql` (live), `walkme-os-api` (live), `console-apps-metadata`
+  (no /graphql route)
+
+### Test artifacts created in B's tenant (cleanup candidates)
+- Users: `baseline2@example.com` (7019685), `inject2@example.com` (7019686)
+- Role: `recon-custom-role` (id 81416)
+- Partner invites: ancient-leaf-2009@bugcrowdninja.com, zzz@example.com, probe1@, probe2@, p_str@,
+  p_neg@, p_custom@, oracle-marker-1796301250@example.com
+- API key in A's tenant: `recon-test-key` (client 0oayc2poh4oesgfru5d7)
+
+## NEXT ACTIONS
+1. Clean up test artifacts in both tenants (users, role, invites, API key).
+2. Untested surfaces remaining: `impersonation.walkmeqa.com` service, `papi.walkme.com` cross-env call,
+   Content Manager / ActionBot / Surveys / Learning Arc / Multi-Language / Theming / Stories (all federated
+   remotes, not yet exercised), file upload (`uploadFile`, `createQuickPreviewFile` mutations).
+3. Highest remaining hypothesis: **file upload + SSRF** via `uploadFile` / Content Manager attachments, and
+   **impersonation** (the separate service in config that has never been probed).
