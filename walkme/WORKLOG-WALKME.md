@@ -808,3 +808,64 @@ surface but has no tenant-writable path reachable from this scope, and all exist
 
 ### Test artifacts
 `SaveSiteConfiguration` on own system returned WmServerException (no state change confirmed).
+
+---
+
+## PHASE 11 — NOTIFICATIONS ENGINE IDOR (2026-12-03 13:45-13:55 UTC)
+
+### Endpoint
+```
+GET /deepui/api/notifications-engine/user-notifications
+PUT /deepui/api/notifications-engine/user-notifications     body: [{"id":"<mongoId>","status":"new|viewed|clicked|deleted"}]
+```
+Body is a **bare JSON array**, not an object (confirmed from the caller in `183.b7bd4c6212538d44.js`:
+`r.updateUserNotifications([{id:e,status:t}])`). Sending an object returns a whitelist validation error.
+
+### Validation contract (leaked via 400)
+```
+property userId should not exist
+property subUserId should not exist
+property impUserId should not exist
+id must be a mongodb id
+id must be a string
+status must be one of the following values: new, viewed, clicked, deleted
+```
+Strict whitelist — extra properties rejected. Good.
+
+### IDOR TEST — correctly scoped by subUserId
+| Request | matchedCount | modifiedCount |
+|---|---|---|
+| own notification `6b1156e0e117554afb26c441` → `clicked` | **1** | **1** |
+| adjacent ObjectId `...c440` (foreign) → `clicked` | **0** | **0** |
+| adjacent ObjectId `...c442` (foreign) | 0 | 0 |
+| all-zeros ObjectId | 0 | 0 |
+| batch: own + foreign in one array | 0 (both already at target status) | 0 |
+
+The server filters the update by the caller's `subUserId`, so a foreign notification id never matches.
+**No IDOR.** Verified by a true positive on the own id (`matched 1 / modified 1`) versus `0 / 0` on every
+foreign id — this is a real differential, not a no-op endpoint.
+
+### Minor observation (P4, not reportable)
+The endpoint returns **raw MongoDB write results** to the client:
+`{"results":{"result":{"ok":1,"writeErrors":[],"writeConcernErrors":[],...},"matchedCount":N,"modifiedCount":N,...}}`
+This leaks the storage engine and lets a caller infer whether a given ObjectId exists **for their own
+account** (matchedCount 0 vs 1). It does not cross tenants, so it is informational only. Worth noting
+because the same pattern on an endpoint *without* the subUserId filter would be a clean IDOR oracle.
+
+### Other deepui endpoints
+| Endpoint | Result |
+|---|---|
+| `GET /deepui/api/config-recommendation-engine/detailed-recommendation/getRecommendations` | 200 `{"recommendations":[]}` |
+| `GET /deepui/api/config-recommendation-engine/tickets/getAll` | 200 `{"tickets":[],"usersInfo":{}}` |
+| `GET /deepui/api/dap-orchestrator/api/taxonomy/tree` | 404 |
+| `POST /deepui/api/askme/ask` | 404 |
+| `POST /deepui/api/walkmex-routing/agent/skills/recommend` | 404 |
+| `POST /deepui/api/am/op/completions` | 404 |
+| `POST /deepui/api/am/op/embeddings` | 404 |
+
+The AI endpoints (`askme`, `am/op/completions`, `walkmex-routing`) are **not routed** on this gateway —
+they 404. Only notifications and the recommendation/ticket read APIs are live, and both return empty for
+this tenant. **AI surface has nothing to test.**
+
+## PHASE 11 VERDICT
+Notifications engine is correctly scoped. AI endpoints are not routed. No bug.
